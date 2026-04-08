@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klaseko – Smart School Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ════════════════════════════════════════════════
+       TOKENS
+    ════════════════════════════════════════════════ */
+    :root {
+      --navy:    #05112A;
+      --navy2:   #081d42;
+      --blue:    #1A56DB;
+      --blue-lt: #EBF2FF;
+      --green:   #05C47D;
+      --green-dk:#038C57;
+      --amber:   #F59E0B;
+      --white:   #FFFFFF;
+      --off:     #F4F7FF;
+      --muted:   #6B7FA3;
+      --border:  #E3EAF8;
+      --text:    #0D1B3E;
+      --display: 'Syne', sans-serif;
+      --body:    'DM Sans', sans-serif;
+      --r:       14px;
+      --r-lg:    22px;
+      --sh:      0 4px 24px rgba(5,17,42,.10);
+      --sh-lg:   0 16px 56px rgba(5,17,42,.16);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html   { scroll-behavior: smooth; font-size: 16px; }
+    body   { font-family: var(--body); color: var(--text); background: var(--white);
+             -webkit-font-smoothing: antialiased; }
+    a      { text-decoration: none; color: inherit; }
+
+    /* ════════════════════════════════════════════════
+       UTILITY
+    ════════════════════════════════════════════════ */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--blue-lt); color: var(--blue);
+      font-family: var(--display); font-size: .72rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .chip--green { background: #E6FBF4; color: var(--green-dk); }
+    .chip--amber { background: #FFF8E6; color: #B45309; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: var(--display); font-size: .9rem; font-weight: 700;
+      padding: 13px 28px; border-radius: var(--r); border: none; cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background .2s; white-space: nowrap;
+    }
+    .btn:hover         { transform: translateY(-2px); }
+    .btn--blue         { background: var(--blue);  color: #fff; box-shadow: 0 4px 16px rgba(26,86,219,.35); }
+    .btn--blue:hover   { background: #1447B8; box-shadow: 0 8px 24px rgba(26,86,219,.4); }
+    .btn--green        { background: var(--green); color: #fff; box-shadow: 0 4px 16px rgba(5,196,125,.35); }
+    .btn--green:hover  { background: var(--green-dk); box-shadow: 0 8px 24px rgba(5,196,125,.4); }
+    .btn--ghost        { background: rgba(255,255,255,.12); color: #fff; border: 1.5px solid rgba(255,255,255,.3); }
+    .btn--ghost:hover  { background: rgba(255,255,255,.2); }
+    .btn--outline      { background: transparent; color: var(--blue); border: 2px solid var(--blue); }
+    .btn--outline:hover{ background: var(--blue-lt); }
+
+    /* ════════════════════════════════════════════════
+       NAVBAR
+    ════════════════════════════════════════════════ */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      padding: 0 24px;
+      background: rgba(5,17,42,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      transition: box-shadow .3s;
+    }
+    .navbar.scrolled  { box-shadow: 0 4px 32px rgba(0,0,0,.4); }
+    .nav-inner        {
+      max-width: 1160px; margin: 0 auto;
+      display: flex; align-items: center; height: 68px;
+    }
+    .nav-brand        { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+    .nav-logo         {
+      width: 38px; height: 38px; background: var(--green);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--display); font-size: 1.1rem; font-weight: 800; color: #fff;
+    }
+    .nav-brand-name   { font-family: var(--display); font-size: 1.25rem; font-weight: 800; color: #fff; letter-spacing: -.02em; }
+    .nav-links        { display: flex; align-items: center; gap: 2px; list-style: none; margin: 0 32px; }
+    .nav-links a      {
+      padding: 8px 14px; border-radius: 8px;
+      font-size: .875rem; font-weight: 500; color: rgba(255,255,255,.72);
+      transition: color .2s, background .2s;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+    .nav-ctas         { display: flex; align-items: center; gap: 10px; }
+    .nav-signin {
+      font-family: var(--display); font-size: .85rem; font-weight: 700;
+      color: rgba(255,255,255,.85); padding: 9px 18px; border-radius: var(--r);
+      border: 1.5px solid rgba(255,255,255,.2);
+      transition: background .2s, color .2s;
+    }
+    .nav-signin:hover { background: rgba(255,255,255,.1); color: #fff; }
+    .hamburger        { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+    .hamburger span   { display: block; width: 22px; height: 2px; background: #fff; margin: 5px 0; border-radius: 2px; }
+
+    /* ════════════════════════════════════════════════
+       MOBILE MENU
+    ════════════════════════════════════════════════ */
+    .mobile-menu {
+      display: none; flex-direction: column; gap: 4px;
+      position: fixed; top: 68px; left: 0; right: 0;
+      background: rgba(5,17,42,.98);
+      padding: 16px 24px 24px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      z-index: 899;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a    {
+      padding: 11px 14px; border-radius: 8px;
+      font-size: .95rem; font-weight: 500; color: rgba(255,255,255,.8);
+      transition: background .2s;
+    }
+    .mobile-menu a:hover { background: rgba(255,255,255,.07); color: #fff; }
+    .mob-divider { height: 1px; background: rgba(255,255,255,.08); margin: 8px 0; }
+
+    /* ════════════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      padding: 120px 0 80px;
+    }
+    .hero-bg  { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .geo      { position: absolute; border-radius: 50%; opacity: .07; }
+    .geo-1    {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, var(--blue), transparent 70%);
+      top: -200px; right: -100px;
+      animation: floatA 12s ease-in-out infinite;
+    }
+    .geo-2    {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--green), transparent 70%);
+      bottom: -150px; left: -100px;
+      animation: floatB 15s ease-in-out infinite;
+    }
+    .geo-3    {
+      width: 300px; height: 300px; opacity: .05;
+      background: radial-gradient(circle, var(--amber), transparent 70%);
+      top: 40%; left: 42%;
+      animation: floatA 20s ease-in-out infinite reverse;
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: .55;
+      background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    @keyframes floatA { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(30px,-30px) scale(1.05)} }
+    @keyframes floatB { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-20px,20px) scale(1.03)} }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+      width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(5,196,125,.15); border: 1px solid rgba(5,196,125,.3);
+      color: var(--green); font-family: var(--display); font-size: .72rem;
+      font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 24px;
+    }
+    .hero-tag::before { content: '●'; font-size: .5rem; animation: blink 2s infinite; }
+    @keyframes blink   { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    .hero-title {
+      font-family: var(--display);
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-weight: 800; line-height: 1.08;
+      letter-spacing: -.04em; color: #fff; margin-bottom: 22px;
+    }
+    .hero-title .accent   { color: var(--green); }
+    .hero-title .accent-b { color: #60A5FA; }
+    .hero-sub  {
+      font-size: 1.05rem; line-height: 1.75;
+      color: rgba(255,255,255,.62); max-width: 480px; margin-bottom: 36px;
+    }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
+    .hero-trust {
+      display: flex; align-items: center; gap: 12px;
+      color: rgba(255,255,255,.45); font-size: .82rem;
+    }
+    .trust-avatars { display: flex; }
+    .trust-av {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 2px solid var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .74rem; font-weight: 700; color: #fff;
+      margin-left: -8px;
+    }
+    .trust-av:first-child { margin-left: 0; }
+
+    /* Hero right — floating dashboard cards */
+    .hero-visual     { position: relative; display: flex; flex-direction: column; gap: 14px; }
+    .dash-card       {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--r-lg); padding: 20px 24px;
+      backdrop-filter: blur(8px);
+      animation: slideIn .6s ease both;
+    }
+    .dash-card:nth-child(1) { animation-delay:.1s; }
+    .dash-card:nth-child(2) { animation-delay:.25s; }
+    .dash-card:nth-child(3) { animation-delay:.4s; }
+    @keyframes slideIn { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+
+    .dc-hd   { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .dc-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+    }
+    .dc-icon--g { background: rgba(5,196,125,.2); }
+    .dc-icon--b { background: rgba(26,86,219,.25); }
+    .dc-icon--a { background: rgba(245,158,11,.2); }
+    .dc-title   { font-family: var(--display); font-size: .9rem; font-weight: 700; color: #fff; }
+    .dc-sub     { font-size: .77rem; color: rgba(255,255,255,.5); margin-top: 2px; }
+
+    .mini-stats { display: flex; gap: 16px; }
+    .ms-val     { font-family: var(--display); font-size: 1.4rem; font-weight: 800; color: #fff; }
+    .ms-lbl     { font-size: .72rem; color: rgba(255,255,255,.45); margin-top: 2px; }
+
+    .prog-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .prog-row:last-child { margin-bottom: 0; }
+    .prog-lbl   { font-size: .78rem; color: rgba(255,255,255,.6); width: 80px; flex-shrink: 0; }
+    .prog-track { flex: 1; height: 6px; background: rgba(255,255,255,.08); border-radius: 3px; overflow: hidden; }
+    .prog-fill  { height: 100%; border-radius: 3px; }
+    .prog-pct   { font-size: .72rem; color: rgba(255,255,255,.5); width: 32px; text-align: right; }
+
+    /* ════════════════════════════════════════════════
+       STATS BAR
+    ════════════════════════════════════════════════ */
+    .stats-bar { background: var(--navy2); border-top: 1px solid rgba(255,255,255,.06); border-bottom: 1px solid rgba(255,255,255,.06); padding: 32px 0; }
+    .sbar-inner {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 0;
+      max-width: 1160px; margin: 0 auto; padding: 0 24px;
+    }
+    .sbar-item { text-align: center; padding: 0 20px; border-right: 1px solid rgba(255,255,255,.07); }
+    .sbar-item:last-child { border-right: none; }
+    .sbar-num  { font-family: var(--display); font-size: 2.4rem; font-weight: 800; color: #fff; letter-spacing: -.04em; line-height: 1; }
+    .sbar-num span { color: var(--green); }
+    .sbar-desc { font-size: .82rem; color: rgba(255,255,255,.45); margin-top: 6px; }
+
+    /* ════════════════════════════════════════════════
+       SECTION BASE
+    ════════════════════════════════════════════════ */
+    .section      { padding: 96px 0; }
+    .section--alt { background: var(--off); }
+    .section--dark{ background: var(--navy); color: #fff; }
+    .sec-head     { text-align: center; max-width: 620px; margin: 0 auto 64px; }
+    .sec-title    {
+      font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800; letter-spacing: -.04em; line-height: 1.15; margin-bottom: 16px;
+    }
+    .sec-sub      { font-size: 1rem; line-height: 1.75; color: var(--muted); }
+    .section--dark .sec-sub { color: rgba(255,255,255,.55); }
+
+    /* ════════════════════════════════════════════════
+       WHY ENROLL
+    ════════════════════════════════════════════════ */
+    .why-grid   { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .why-card   {
+      background: var(--navy); border-radius: var(--r-lg); padding: 36px;
+      position: relative; overflow: hidden;
+    }
+    .why-deco   {
+      position: absolute; top: -40px; right: -40px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(5,196,125,.3), transparent 70%);
+      pointer-events: none;
+    }
+    .why-scores { display: flex; gap: 16px; margin-bottom: 20px; }
+    .why-score  {
+      flex: 1; background: rgba(255,255,255,.05); border-radius: 12px;
+      padding: 16px; border: 1px solid rgba(255,255,255,.08);
+    }
+    .ws-num     { font-family: var(--display); font-size: 1.8rem; font-weight: 800; }
+    .ws-lbl     { font-size: .75rem; color: rgba(255,255,255,.5); margin-top: 4px; }
+    .ws-green   { color: var(--green); }
+    .ws-blue    { color: #60A5FA; }
+    .roster     { background: rgba(255,255,255,.04); border-radius: 12px; padding: 18px; border: 1px solid rgba(255,255,255,.08); }
+    .roster-hd  { font-family: var(--display); font-size: .78rem; font-weight: 700; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+    .roster-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .roster-row:last-child { margin-bottom: 0; }
+    .rav        {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--display); font-weight: 800; color: #fff;
+      font-size: .85rem; flex-shrink: 0;
+    }
+    .rav-name   { color: #fff; font-size: .85rem; font-weight: 600; }
+    .rav-info   { color: rgba(255,255,255,.4); font-size: .75rem; }
+    .active-pill{ margin-left: auto; background: rgba(5,196,125,.15); color: var(--green); font-size: .7rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+
+    .benefit-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .benefit-item { display: flex; align-items: flex-start; gap: 14px; }
+    .b-icon  { width: 40px; height: 40px; border-radius: 10px; background: var(--blue-lt); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+    .b-title { font-family: var(--display); font-size: .95rem; font-weight: 700; margin-bottom: 4px; }
+    .b-desc  { font-size: .875rem; line-height: 1.65; color: var(--muted); }
+
+    /* ════════════════════════════════════════════════
+       PARTNER CARDS
+    ════════════════════════════════════════════════ */
+    .partner-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .partner-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 28px;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      position: relative; overflow: hidden;
+    }
+    .partner-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--green); transform: scaleX(0); transform-origin: left;
+      transition: transform .3s;
+    }
+    .partner-card:hover { transform: translateY(-4px); box-shadow: var(--sh-lg); border-color: transparent; }
+    .partner-card:hover::before { transform: scaleX(1); }
+    .pc-icon  { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 18px; }
+    .pc-title { font-family: var(--display); font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .pc-desc  { font-size: .875rem; line-height: 1.7; color: var(--muted); }
+
+    /* ════════════════════════════════════════════════
+       HOW IT WORKS
+    ════════════════════════════════════════════════ */
+    .steps-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; position: relative; }
+    .steps-grid::before {
+      content: ''; position: absolute; top: 36px; left: 10%; right: 10%; height: 2px;
+      background: linear-gradient(90deg, var(--green), var(--blue)); z-index: 0;
+    }
+    .step-card  {
+      position: relative; z-index: 1;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09);
+      border-radius: var(--r-lg); padding: 28px 22px; text-align: center;
+    }
+    .step-num   {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--display); font-size: 1.1rem; font-weight: 800;
+      margin: 0 auto 18px;
+      background: var(--navy2); border: 2px solid var(--green); color: var(--green);
+    }
+    .step-icon  { font-size: 1.6rem; margin-bottom: 12px; }
+    .step-title { font-family: var(--display); font-size: .95rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .step-desc  { font-size: .82rem; line-height: 1.7; color: rgba(255,255,255,.5); }
+
+    /* ════════════════════════════════════════════════
+       FEATURES
+    ════════════════════════════════════════════════ */
+    .feat-grid  { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .feat-card  {
+      background: var(--off); border-radius: var(--r-lg);
+      padding: 28px; border: 1.5px solid var(--border);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .feat-card:hover { border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-lt); }
+    .feat-icon  { font-size: 2rem; margin-bottom: 16px; }
+    .feat-title { font-family: var(--display); font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .feat-desc  { font-size: .875rem; line-height: 1.7; color: var(--muted); }
+
+    /* ════════════════════════════════════════════════
+       TESTIMONIALS
+    ════════════════════════════════════════════════ */
+    .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .testi-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 28px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .testi-card:hover { transform: translateY(-3px); box-shadow: var(--sh); }
+    .testi-stars { color: var(--amber); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .testi-text  { font-size: .9rem; line-height: 1.75; font-style: italic; margin-bottom: 20px; }
+    .testi-au    { display: flex; align-items: center; gap: 12px; }
+    .testi-av    { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: .9rem; font-weight: 800; color: #fff; flex-shrink: 0; }
+    .testi-name  { font-family: var(--display); font-size: .875rem; font-weight: 700; }
+    .testi-role  { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+
+    /* ════════════════════════════════════════════════
+       CTA BANNER
+    ════════════════════════════════════════════════ */
+    .cta-sec  {
+      background: linear-gradient(135deg, var(--blue) 0%, #0D3EB8 50%, var(--navy) 100%);
+      padding: 88px 0; text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-sec::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .cta-deco {
+      position: absolute; width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(5,196,125,.2), transparent 70%);
+      bottom: -160px; right: -100px; pointer-events: none;
+    }
+    .cta-inner { position: relative; z-index: 1; }
+    .cta-title { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 800; color: #fff; letter-spacing: -.04em; margin-bottom: 16px; }
+    .cta-sub   { font-size: 1rem; color: rgba(255,255,255,.65); max-width: 480px; margin: 0 auto 36px; line-height: 1.7; }
+    .cta-btns  { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ════════════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════════════ */
+    .footer      { background: #030C1E; color: rgba(255,255,255,.55); padding: 64px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .f-brand-name{ font-family: var(--display); font-size: 1.3rem; font-weight: 800; color: #fff; margin: 12px 0 10px; }
+    .f-tagline   { font-size: .85rem; line-height: 1.7; max-width: 260px; }
+    .f-social    { display: flex; gap: 10px; margin-top: 20px; }
+    .f-social-btn{
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; color: rgba(255,255,255,.6);
+      transition: background .2s, color .2s;
+    }
+    .f-social-btn:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .f-col-title { font-family: var(--display); font-size: .78rem; font-weight: 700; color: #fff; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px; }
+    .f-links     { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .f-links a   { font-size: .875rem; color: rgba(255,255,255,.5); transition: color .2s; }
+    .f-links a:hover { color: var(--green); }
+    .footer-btm  { padding: 20px 0; display: flex; align-items: center; justify-content: space-between; font-size: .8rem; }
+    .footer-btm a{ color: var(--green); }
+
+    /* ════════════════════════════════════════════════
+       SCROLL REVEAL
+    ════════════════════════════════════════════════ */
+    .reveal        { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible{ opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay:.1s; }
+    .d2 { transition-delay:.2s; }
+    .d3 { transition-delay:.3s; }
+    .d4 { transition-delay:.4s; }
+
+    /* ════════════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════════════ */
+    @media (max-width: 960px) {
+      .nav-links   { display: none; }
+      .hamburger   { display: block; }
+      .hero-inner  { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .why-grid    { grid-template-columns: 1fr; }
+      .partner-grid{ grid-template-columns: 1fr 1fr; }
+      .steps-grid  { grid-template-columns: 1fr 1fr; }
+      .steps-grid::before { display: none; }
+      .feat-grid   { grid-template-columns: 1fr 1fr; }
+      .testi-grid  { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .sbar-inner  { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .partner-grid{ grid-template-columns: 1fr; }
+      .feat-grid   { grid-template-columns: 1fr; }
+      .steps-grid  { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-ctas   { flex-direction: column; }
+      .footer-btm  { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="landing.html" class="nav-brand">
+        <div class="nav-logo">K</div>
+        <span class="nav-brand-name">Klaseko</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#schools">For Schools</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-ctas">
+        <a href="index.html" class="nav-signin">Student Sign In</a>
+        <a href="register.html" class="btn btn--green" style="padding:9px 18px;font-size:.85rem;">Enroll Now</a>
+      </div>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about"    onclick="toggleMenu()">About</a>
+    <a href="#features" onclick="toggleMenu()">Features</a>
+    <a href="#how"      onclick="toggleMenu()">How It Works</a>
+    <a href="#schools"  onclick="toggleMenu()">For Schools</a>
+    <div class="mob-divider"></div>
+    <a href="index.html">Student Sign In</a>
+    <a href="register.html">Enroll Now →</a>
+    <a href="index.html">School Admin Login</a>
+  </div>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="geo geo-1"></div>
+      <div class="geo geo-2"></div>
+      <div class="geo geo-3"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">🎓 Smart Learning Platform</div>
+        <h1 class="hero-title">
+          Learn the<br>
+          <span class="accent">Right Way.</span><br>
+          <span class="accent-b">Anytime. Anywhere.</span>
+        </h1>
+        <p class="hero-sub">
+          Klaseko is a modern school management system that connects teachers,
+          students, and administrators — making classroom management simple,
+          fast, and effective.
+        </p>
+        <div class="hero-ctas">
+          <a href="register.html" class="btn btn--green">🎓 Enroll Now</a>
+          <a href="index.html"    class="btn btn--ghost">School Admin Login</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-avatars">
+            <div class="trust-av" style="background:#1A56DB;">J</div>
+            <div class="trust-av" style="background:#05C47D;">M</div>
+            <div class="trust-av" style="background:#F59E0B;">A</div>
+            <div class="trust-av" style="background:#8B5CF6;">R</div>
+          </div>
+          <span>Trusted by 500+ students &amp; teachers</span>
+        </div>
+      </div>
+
+      <!-- Floating dashboard preview cards -->
+      <div class="hero-visual">
+        <div class="dash-card">
+          <div class="dc-hd">
+            <div class="dc-icon dc-icon--g">📊</div>
+            <div><div class="dc-title">Class Overview</div><div class="dc-sub">This semester</div></div>
+          </div>
+          <div class="mini-stats">
+            <div><div class="ms-val" style="color:var(--green);">48</div><div class="ms-lbl">Students</div></div>
+            <div><div class="ms-val" style="color:#60A5FA;">6</div><div class="ms-lbl">Classes</div></div>
+            <div><div class="ms-val" style="color:var(--amber);">94%</div><div class="ms-lbl">Active</div></div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dc-hd">
+            <div class="dc-icon dc-icon--b">📈</div>
+            <div><div class="dc-title">Subject Breakdown</div><div class="dc-sub">Current enrollment</div></div>
+          </div>
+          <div class="prog-row"><span class="prog-lbl">Mathematics</span><div class="prog-track"><div class="prog-fill" style="width:82%;background:var(--green);"></div></div><span class="prog-pct">82%</span></div>
+          <div class="prog-row"><span class="prog-lbl">Science</span><div class="prog-track"><div class="prog-fill" style="width:67%;background:#60A5FA;"></div></div><span class="prog-pct">67%</span></div>
+          <div class="prog-row"><span class="prog-lbl">English</span><div class="prog-track"><div class="prog-fill" style="width:90%;background:var(--amber);"></div></div><span class="prog-pct">90%</span></div>
+        </div>
+        <div class="dash-card">
+          <div class="dc-hd">
+            <div class="dc-icon dc-icon--a">🛡️</div>
+            <div><div class="dc-title">Admin Panel Active</div><div class="dc-sub">All systems operational</div></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span style="background:rgba(5,196,125,.15);color:var(--green);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;">✓ Users Online</span>
+            <span style="background:rgba(26,86,219,.2);color:#60A5FA;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;">✓ DB Synced</span>
+            <span style="background:rgba(245,158,11,.15);color:var(--amber);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;">✓ Secured</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ STATS BAR ══════════ -->
+  <div class="stats-bar">
+    <div class="sbar-inner">
+      <div class="sbar-item"><div class="sbar-num"><span id="cnt-s">0</span>+</div><div class="sbar-desc">Active Students</div></div>
+      <div class="sbar-item"><div class="sbar-num"><span id="cnt-t">0</span>+</div><div class="sbar-desc">Teachers Registered</div></div>
+      <div class="sbar-item"><div class="sbar-num"><span id="cnt-sc">0</span>+</div><div class="sbar-desc">Partner Schools</div></div>
+      <div class="sbar-item"><div class="sbar-num"><span id="cnt-u">0</span>%</div><div class="sbar-desc">Platform Uptime</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════ WHY ENROLL ══════════ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="why-grid">
+        <div class="reveal">
+          <div class="why-card">
+            <div class="why-deco"></div>
+            <div class="why-scores">
+              <div class="why-score"><div class="ws-num ws-green">98%</div><div class="ws-lbl">Satisfaction</div></div>
+              <div class="why-score"><div class="ws-num ws-blue">4.9★</div><div class="ws-lbl">Avg Rating</div></div>
+            </div>
+            <div class="roster">
+              <div class="roster-hd">Recent Enrollments</div>
+              <div class="roster-row">
+                <div class="rav" style="background:#1A56DB;">J</div>
+                <div><div class="rav-name">Juan dela Cruz</div><div class="rav-info">Grade 10 · Math</div></div>
+                <span class="active-pill">Active</span>
+              </div>
+              <div class="roster-row">
+                <div class="rav" style="background:#8B5CF6;">M</div>
+                <div><div class="rav-name">Maria Santos</div><div class="rav-info">Grade 11 · Science</div></div>
+                <span class="active-pill">Active</span>
+              </div>
+              <div class="roster-row">
+                <div class="rav" style="background:#F59E0B;">A</div>
+                <div><div class="rav-name">Ana Reyes</div><div class="rav-info">Grade 9 · English</div></div>
+                <span class="active-pill">Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal d2">
+          <div class="chip">Why Enroll with Us</div>
+          <h2 class="sec-title" style="text-align:left;margin-bottom:24px;">Everything you need<br>to succeed in class</h2>
+          <p class="sec-sub" style="text-align:left;margin-bottom:32px;">Klaseko makes it easy for students to stay on top of their classes, track progress, and connect with teachers — all in one platform.</p>
+          <ul class="benefit-list">
+            <li class="benefit-item"><div class="b-icon">🏆</div><div><div class="b-title">Easy to Use Platform</div><div class="b-desc">Simple, intuitive interface designed for students of all ages. No technical skills required.</div></div></li>
+            <li class="benefit-item"><div class="b-icon">🌐</div><div><div class="b-title">Access Anytime, Anywhere</div><div class="b-desc">Log in from any device — desktop, tablet, or phone — and manage your classes on the go.</div></div></li>
+            <li class="benefit-item"><div class="b-icon">🔒</div><div><div class="b-title">Secure &amp; Private</div><div class="b-desc">Your data is protected with JWT authentication and bcrypt password hashing.</div></div></li>
+            <li class="benefit-item"><div class="b-icon">📊</div><div><div class="b-title">Real-time Progress Tracking</div><div class="b-desc">Teachers can monitor student status, grade level, and subject enrollment in real time.</div></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ WHY SCHOOLS PARTNER ══════════ -->
+  <section class="section section--alt" id="schools">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="chip chip--green">For School Administrators</div>
+        <h2 class="sec-title">Why more schools are choosing Klaseko</h2>
+        <p class="sec-sub">A complete management toolkit built for teachers and administrators — without the complexity.</p>
+      </div>
+      <div class="partner-grid">
+        <div class="partner-card reveal d1"><div class="pc-icon" style="background:#EFF6FF;">🚀</div><div class="pc-title">Easy to Use System</div><div class="pc-desc">Set up your school in minutes. Add students, create classes, and manage everything from one clean dashboard.</div></div>
+        <div class="partner-card reveal d2"><div class="pc-icon" style="background:#F0FDF4;">⚙️</div><div class="pc-title">Advanced Admin Features</div><div class="pc-desc">Full admin panel with user management, role assignment, password resets, and platform-wide statistics.</div></div>
+        <div class="partner-card reveal d3"><div class="pc-icon" style="background:#FFF7ED;">💰</div><div class="pc-title">No Admin Fee</div><div class="pc-desc">Klaseko is free to set up and run on your own server. No subscription fees, no per-student costs.</div></div>
+        <div class="partner-card reveal d1"><div class="pc-icon" style="background:#FDF4FF;">🛡️</div><div class="pc-title">Role-based Access Control</div><div class="pc-desc">Students, Teachers, and Admins each get exactly the access they need — nothing more, nothing less.</div></div>
+        <div class="partner-card reveal d2"><div class="pc-icon" style="background:#ECFDF5;">📱</div><div class="pc-title">Fully Responsive</div><div class="pc-desc">Works flawlessly on any screen size. Teachers can manage students from their phone during class.</div></div>
+        <div class="partner-card reveal d3"><div class="pc-icon" style="background:#FEF2F2;">🗄️</div><div class="pc-title">Local SQLite Database</div><div class="pc-desc">All data stays on your own server. Full ownership, no third-party cloud dependency, easy backups.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ HOW IT WORKS ══════════ -->
+  <section class="section section--dark" id="how">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="chip">Getting Started</div>
+        <h2 class="sec-title" style="color:#fff;">Up and running in 4 steps</h2>
+        <p class="sec-sub">From zero to a fully functional school management system in minutes.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card reveal d1"><div class="step-num">1</div><div class="step-icon">📝</div><div class="step-title">Create an Account</div><div class="step-desc">Register as a Teacher or Student. Admins are provisioned automatically by the system.</div></div>
+        <div class="step-card reveal d2"><div class="step-num">2</div><div class="step-icon">🏫</div><div class="step-title">Set Up Your Classes</div><div class="step-desc">Teachers create class sessions with titles, descriptions, and schedules in one click.</div></div>
+        <div class="step-card reveal d3"><div class="step-num">3</div><div class="step-icon">👥</div><div class="step-title">Add Your Students</div><div class="step-desc">Build your student roster with grade levels, subjects, and status tracking. Search instantly.</div></div>
+        <div class="step-card reveal d4"><div class="step-num">4</div><div class="step-icon">📊</div><div class="step-title">Monitor &amp; Manage</div><div class="step-desc">Track live stats on your dashboard. Admins get a full platform overview with complete control.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FEATURES ══════════ -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="chip chip--amber">Platform Features</div>
+        <h2 class="sec-title">Everything built in, nothing bolted on</h2>
+        <p class="sec-sub">Every feature in Klaseko is designed to make school management faster and smarter.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card reveal d1"><div class="feat-icon">🔐</div><div class="feat-title">JWT Authentication</div><div class="feat-desc">Secure token-based login that expires after 24 hours, keeping all accounts protected.</div></div>
+        <div class="feat-card reveal d2"><div class="feat-icon">🗄️</div><div class="feat-title">SQLite Database</div><div class="feat-desc">Lightweight file-based database that stores all school data with zero configuration.</div></div>
+        <div class="feat-card reveal d3"><div class="feat-icon">🛡️</div><div class="feat-title">Admin Control Panel</div><div class="feat-desc">Manage all users, change roles, reset passwords, and view platform stats.</div></div>
+        <div class="feat-card reveal d1"><div class="feat-icon">🔍</div><div class="feat-title">Live Search &amp; Filter</div><div class="feat-desc">Instantly find any student by name, email, grade, or subject — no page reload.</div></div>
+        <div class="feat-card reveal d2"><div class="feat-icon">📋</div><div class="feat-title">Student Records</div><div class="feat-desc">Full CRUD management: add, edit, update status, and delete students in seconds.</div></div>
+        <div class="feat-card reveal d3"><div class="feat-icon">📱</div><div class="feat-title">Mobile Responsive</div><div class="feat-desc">Collapsible sidebar and touch-friendly forms that work on any screen size.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ TESTIMONIALS ══════════ -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="chip">What People Say</div>
+        <h2 class="sec-title">Loved by teachers &amp; students</h2>
+        <p class="sec-sub">Real feedback from the people who use Klaseko every day.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal d1">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"Klaseko made it so much easier to track all my students across different subjects. The dashboard is clean and I can find what I need instantly."</div>
+          <div class="testi-au"><div class="testi-av" style="background:#1A56DB;">R</div><div><div class="testi-name">Sir Ramon T.</div><div class="testi-role">Math Teacher · Grade 10</div></div></div>
+        </div>
+        <div class="testi-card reveal d2">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"As an admin, having full control over user roles and being able to reset passwords without any hassle is a game changer for our school."</div>
+          <div class="testi-au"><div class="testi-av" style="background:#05C47D;">D</div><div><div class="testi-name">Dr. Diana Cruz</div><div class="testi-role">School Administrator</div></div></div>
+        </div>
+        <div class="testi-card reveal d3">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"I love how fast it is. I registered and within minutes my teacher had already added me to the class. Super simple and straightforward."</div>
+          <div class="testi-au"><div class="testi-av" style="background:#8B5CF6;">A</div><div><div class="testi-name">Angela M.</div><div class="testi-role">Student · Grade 11</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CTA ══════════ -->
+  <section class="cta-sec" id="contact">
+    <div class="cta-deco"></div>
+    <div class="container cta-inner">
+      <div class="chip reveal" style="display:inline-flex;">✨ Ready to get started?</div>
+      <h2 class="cta-title reveal">Join Klaseko today.<br>It's free.</h2>
+      <p class="cta-sub reveal">Create your account in seconds. No credit card, no setup fee, no contracts.</p>
+      <div class="cta-btns reveal">
+        <a href="register.html" class="btn btn--green">🎓 Enroll as Student / Teacher</a>
+        <a href="index.html"    class="btn btn--ghost">School Admin Login →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="nav-logo">K</div>
+            <div class="f-brand-name">Klaseko</div>
+          </div>
+          <p class="f-tagline">A modern, open-source school management system built for teachers, students, and administrators.</p>
+          <div class="f-social">
+            <a class="f-social-btn" href="#">f</a>
+            <a class="f-social-btn" href="#">𝕏</a>
+            <a class="f-social-btn" href="#">◆</a>
+            <a class="f-social-btn" href="#">@</a>
+          </div>
+        </div>
+        <div>
+          <div class="f-col-title">Quick Links</div>
+          <ul class="f-links">
+            <li><a href="landing.html">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#schools">For Schools</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="f-col-title">Platform</div>
+          <ul class="f-links">
+            <li><a href="index.html">Student Sign In</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="index.html">Admin Login</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="f-col-title">Tech Stack</div>
+          <ul class="f-links">
+            <li><a href="#">Node.js + Express</a></li>
+            <li><a href="#">SQLite Database</a></li>
+            <li><a href="#">JWT Auth</a></li>
+            <li><a href="#">bcrypt Security</a></li>
+            <li><a href="#">Vanilla JS</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-btm">
+        <span>Copyright © 2025 <a href="landing.html">Klaseko</a>. All rights reserved.</span>
+        <span>Built with ❤️ for Philippine classrooms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar shadow on scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Mobile menu toggle
+    function toggleMenu() {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    }
+
+    // Animated number counters
+    function animateCount(id, target) {
+      const el = document.getElementById(id);
+      let cur = 0;
+      const step = target / 60;
+      const t = setInterval(() => {
+        cur += step;
+        if (cur >= target) { cur = target; clearInterval(t); }
+        el.textContent = Math.floor(cur);
+      }, 25);
+    }
+
+    // Trigger counters when stats bar enters viewport
+    let counted = false;
+    new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && !counted) {
+        counted = true;
+        animateCount('cnt-s', 500);
+        animateCount('cnt-t', 120);
+        animateCount('cnt-sc', 35);
+        animateCount('cnt-u', 99);
+      }
+    }, { threshold: 0.4 }).observe(document.querySelector('.stats-bar'));
+
+    // Scroll reveal animation
+    const revEls = document.querySelectorAll('.reveal');
+    new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 }).observe(document.querySelector('.hero') || document.body);
+
+    // Use individual observers for correct triggering
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    revEls.forEach(el => io.observe(el));
+
+    // Close mobile menu on outside click
+    document.addEventListener('click', e => {
+      const menu = document.getElementById('mobile-menu');
+      const ham  = document.querySelector('.hamburger');
+      if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target))
+        menu.classList.remove('open');
+    });
+  </script>
+</body>
+</html>

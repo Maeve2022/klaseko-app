@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klaseko – Create Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+  <div class="bg-blob bg-blob--1"></div>
+  <div class="bg-blob bg-blob--2"></div>
+
+  <div class="auth-wrap">
+
+    <div class="auth-brand">
+      <div class="brand-icon">K</div>
+      <span class="brand-name">Klaseko</span>
+    </div>
+
+    <div class="auth-card">
+      <h1 class="auth-title">Create account</h1>
+      <p class="auth-subtitle">Join Klaseko and start managing your classroom</p>
+
+      <div id="msg-box" class="msg-box hidden"></div>
+
+      <!-- Full Name -->
+      <div class="form-group">
+        <label class="form-label" for="fullname">Full Name</label>
+        <input
+          class="form-input"
+          type="text"
+          id="fullname"
+          placeholder="e.g. Juan dela Cruz"
+          autocomplete="name"
+        >
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input
+          class="form-input"
+          type="email"
+          id="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+        >
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-wrap">
+          <input
+            class="form-input"
+            type="password"
+            id="password"
+            placeholder="Minimum 6 characters"
+            autocomplete="new-password"
+          >
+          <button
+            class="toggle-pwd"
+            type="button"
+            onclick="togglePassword('password', this)"
+          >👁</button>
+        </div>
+      </div>
+
+      <!-- Role -->
+      <div class="form-group">
+        <label class="form-label" for="role">I am a…</label>
+        <select class="form-input form-select" id="role">
+          <option value="">Select your role</option>
+          <option value="teacher">Teacher</option>
+          <option value="student">Student</option>
+        </select>
+        <p class="form-hint">Admin accounts are created by the system administrator.</p>
+      </div>
+
+      <button class="btn btn--primary btn--full" id="reg-btn" onclick="register()">
+        Create Account
+      </button>
+
+      <p class="auth-footer">
+        Already have an account?
+        <a class="auth-link" href="index.html">Sign in here</a>
+      </p>
+      <p class="auth-footer" style="margin-top:8px;">
+        <a class="auth-link" href="landing.html" style="font-weight:400;color:#94A3B8;">← Back to Home</a>
+      </p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    /*
+     * register()
+     * ----------
+     * 1. Collects all form values
+     * 2. Validates client-side (empty fields, short password)
+     * 3. POSTs to /api/auth/register
+     * 4. On success → redirects to login page
+     * 5. On failure → shows the server error (e.g. duplicate email)
+     */
+    async function register() {
+      const fullname = document.getElementById('fullname').value.trim();
+      const email    = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const role     = document.getElementById('role').value;
+      const btn      = document.getElementById('reg-btn');
+
+      // All fields required
+      if (!fullname || !email || !password || !role) {
+        return showMsg('Please fill in all fields.', 'error');
+      }
+      // Minimum password length
+      if (password.length < 6) {
+        return showMsg('Password must be at least 6 characters.', 'error');
+      }
+
+      btn.textContent = 'Creating account…';
+      btn.disabled    = true;
+
+      try {
+        const res  = await fetch('/api/auth/register', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ fullname, email, password, role })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showMsg(data.error || 'Registration failed.', 'error');
+        } else {
+          showMsg('Account created! Redirecting to login…', 'success');
+          setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+        }
+      } catch (err) {
+        showMsg('Cannot connect to server. Make sure "node server.js" is running.', 'error');
+      } finally {
+        btn.textContent = 'Create Account';
+        btn.disabled    = false;
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') register();
+    });
+  </script>
+
+</body>
+</html>

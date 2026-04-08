@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klaseko – Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+  <!-- Decorative background blobs (pure CSS) -->
+  <div class="bg-blob bg-blob--1"></div>
+  <div class="bg-blob bg-blob--2"></div>
+
+  <div class="auth-wrap">
+
+    <!-- Brand -->
+    <div class="auth-brand">
+      <div class="brand-icon">K</div>
+      <span class="brand-name">Klaseko</span>
+    </div>
+
+    <div class="auth-card">
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-subtitle">Sign in to your account to continue</p>
+
+      <!-- Message box — shown/hidden by JavaScript -->
+      <div id="msg-box" class="msg-box hidden"></div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input
+          class="form-input"
+          type="email"
+          id="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+        >
+      </div>
+
+      <!-- Password with show/hide toggle -->
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-wrap">
+          <input
+            class="form-input"
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+          >
+          <button
+            class="toggle-pwd"
+            type="button"
+            onclick="togglePassword('password', this)"
+            title="Show / hide password"
+          >👁</button>
+        </div>
+      </div>
+
+      <button class="btn btn--primary btn--full" id="login-btn" onclick="login()">
+        Sign In
+      </button>
+
+      <p class="auth-footer">
+        Don't have an account?
+        <a class="auth-link" href="register.html">Create one here</a>
+      </p>
+
+      <!-- Back to landing page -->
+      <p class="auth-footer" style="margin-top:8px;">
+        <a class="auth-link" href="landing.html" style="font-weight:400;color:#94A3B8;">← Back to Home</a>
+      </p>
+    </div>
+
+  </div><!-- /.auth-wrap -->
+
+  <script src="script.js"></script>
+  <script>
+    /*
+     * login()
+     * -------
+     * 1. Reads email + password from the form
+     * 2. Validates fields client-side
+     * 3. Sends POST /api/auth/login to the Express server
+     * 4. On success → saves the JWT token and user object to
+     *    localStorage, then redirects to dashboard.html
+     * 5. On failure → shows the error message from the server
+     */
+    async function login() {
+      const email    = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const btn      = document.getElementById('login-btn');
+
+      // Client-side validation before hitting the server
+      if (!email || !password) {
+        return showMsg('Please fill in all fields.', 'error');
+      }
+
+      // Show loading state to prevent double-clicks
+      btn.textContent = 'Signing in…';
+      btn.disabled    = true;
+
+      try {
+        /*
+         * fetch() sends an HTTP request.
+         *   method: 'POST'  — we are sending data
+         *   headers         — tell the server we're sending JSON
+         *   body            — the actual JSON payload (string)
+         */
+        const res  = await fetch('/api/auth/login', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ email, password })
+        });
+
+        // Parse the JSON response body into a JS object
+        const data = await res.json();
+
+        if (!res.ok) {
+          // Server returned 4xx/5xx — show the error message
+          showMsg(data.error || 'Login failed. Please try again.', 'error');
+        } else {
+          /*
+           * Success!
+           * localStorage.setItem() saves data that persists
+           * across page reloads and browser tabs.
+           * JSON.stringify() converts the user object to a string.
+           */
+          localStorage.setItem('klaseko_token', data.token);
+          localStorage.setItem('klaseko_user',  JSON.stringify(data.user));
+
+          showMsg('Login successful! Redirecting…', 'success');
+          setTimeout(() => { window.location.href = 'dashboard.html'; }, 700);
+        }
+      } catch (err) {
+        // Network error — server is probably not running
+        showMsg('Cannot connect to server. Make sure "node server.js" is running.', 'error');
+      } finally {
+        btn.textContent = 'Sign In';
+        btn.disabled    = false;
+      }
+    }
+
+    // Allow the Enter key to trigger login
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') login();
+    });
+  </script>
+
+</body>
+</html>
