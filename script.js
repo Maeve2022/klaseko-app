@@ -1,34 +1,28 @@
 /*
- * ============================================================
- *  KLASEKO — Shared JavaScript Utilities
- *  Loaded by every HTML page via <script src="script.js">
- * ============================================================
+ * ================================================================
+ *  KLASEKO v2  —  Shared JavaScript Utilities
+ *  Loaded by every HTML page via  <script src="script.js">
+ * ================================================================
  */
 
 /**
  * showMsg(message, type, targetId)
- * Displays a colored alert box on the page.
+ * Displays a coloured alert box inside the page.
  *
- * @param {string} message  - Text to show
- * @param {string} type     - 'error' (red) | 'success' (green)
- * @param {string} targetId - ID of the <div> to fill (default: 'msg-box')
- *
- * How it works:
- *   1. Finds the element by ID
- *   2. Sets its text safely via textContent (prevents XSS)
- *   3. Applies the CSS class for color
- *   4. Removes the 'hidden' class so it becomes visible
+ * @param {string} message  — text to display
+ * @param {string} type     — 'error' (red)  |  'success' (green)
+ * @param {string} targetId — id of the <div> element (default: 'msg-box')
  */
 function showMsg(message, type = 'error', targetId = 'msg-box') {
   const box = document.getElementById(targetId);
   if (!box) return;
-  box.textContent = message;
-  box.className = `msg-box msg-box--${type}`;  // replaces all classes at once
+  box.textContent = message;                         // safe — no innerHTML
+  box.className   = `msg-box msg-box--${type}`;      // sets both classes at once
 }
 
 /**
  * hideMsg(targetId)
- * Hides the message box by adding the 'hidden' class.
+ * Hides the message box.
  */
 function hideMsg(targetId = 'msg-box') {
   const box = document.getElementById(targetId);
@@ -37,31 +31,24 @@ function hideMsg(targetId = 'msg-box') {
 
 /**
  * togglePassword(inputId, btn)
- * Toggles a password input between hidden (type="password")
- * and visible (type="text") when the eye icon is clicked.
- *
- * @param {string}      inputId - The <input> element's ID
- * @param {HTMLElement} btn     - The button element to update its icon
+ * Switches a password <input> between hidden and visible text.
  */
 function togglePassword(inputId, btn) {
   const input = document.getElementById(inputId);
   if (!input) return;
   if (input.type === 'password') {
-    input.type = 'text';
+    input.type      = 'text';
     btn.textContent = '🙈';
   } else {
-    input.type = 'password';
+    input.type      = 'password';
     btn.textContent = '👁';
   }
 }
 
 /**
  * formatDate(dateStr)
- * Converts a raw SQLite datetime string to a readable date.
- * Example: "2025-01-15 08:30:00" → "Jan 15, 2025"
- *
- * @param  {string} dateStr
- * @returns {string}
+ * Converts a SQLite datetime string to a human-readable date.
+ * e.g.  "2025-01-15 08:30:00"  →  "Jan 15, 2025"
  */
 function formatDate(dateStr) {
   if (!dateStr) return '–';
@@ -70,5 +57,4 @@ function formatDate(dateStr) {
   });
 }
 
-// Developer console confirmation
-console.log('%c📚 Klaseko script loaded', 'color:#2563EB;font-weight:bold;font-size:13px;');
+console.log('%c📚 Klaseko v2 ready', 'color:#2563EB;font-weight:bold;font-size:13px;');

@@ -1,24 +1,25 @@
 /*
- * ============================================================
- *  KLASEKO — Full Stack Server
- *  Node.js + Express + SQLite (better-sqlite3)
- * ============================================================
+ * ================================================================
+ *  KLASEKO  v2.0  —  Full Stack School Management System
+ *  Stack : Node.js + Express + SQLite (better-sqlite3)
+ * ================================================================
  *
- *  HOW TO RUN:
- *    1. npm install
- *    2. node server.js
- *    3. Open http://localhost:3000
+ *  QUICK START
+ *    1.  npm install
+ *    2.  node server.js
+ *    3.  http://localhost:3000
  *
- *  DEFAULT ADMIN ACCOUNT (auto-created on first run):
- *    Email:    admin@klaseko.com
- *    Password: admin123
+ *  DEFAULT ADMIN (auto-created on first run)
+ *    Email    : admin@klaseko.com
+ *    Password : admin123
  *
- *  NEW: CLASS CODE SYSTEM
- *    - Every class gets a unique 6-character code (e.g. "KLA-7X2")
- *    - Teachers see the code on their class card
- *    - Students enter the code to join the class
- *    - Teachers can see who enrolled via the class members list
- * ============================================================
+ *  CLASS CODE SYSTEM
+ *    • Every class gets a unique 7-char code  e.g.  "KLA-7X2"
+ *    • Teachers see the code on their class card (click to copy)
+ *    • Teachers open "Members" to see who joined & regenerate code
+ *    • Students go to "Join a Class", type the code, click Join
+ *    • Students can Leave a class at any time
+ * ================================================================
  */
 
 const express  = require('express');
@@ -31,16 +32,20 @@ const path     = require('path');
 const app  = express();
 const PORT = 3000;
 
+// ── JWT secret ────────────────────────────────────────────────────
+// Move this to a .env file in production — never commit to Git.
 const JWT_SECRET = 'klaseko_super_secret_key_2025';
 
-/* ─── Database ─────────────────────────────────────────────── */
+// ── SQLite ────────────────────────────────────────────────────────
+// The database file is created automatically in the project folder.
 const db = new Database(path.join(__dirname, 'klaseko.db'));
-db.pragma('journal_mode = WAL');
+db.pragma('journal_mode = WAL');   // better concurrent-read performance
 
-/* ─── Tables ────────────────────────────────────────────────
-   All CREATE TABLE statements use IF NOT EXISTS so they are
-   safe to run on every server restart without losing data.    */
+// ── Schema ────────────────────────────────────────────────────────
+// All statements use  IF NOT EXISTS  so re-running the server never
+// wipes existing data.
 db.exec(`
+  /* ── users ── */
   CREATE TABLE IF NOT EXISTS users (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     fullname   TEXT    NOT NULL,
@@ -50,6 +55,9 @@ db.exec(`
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   );
 
+  /* ── students ──
+     Teacher-managed roster entries.
+     Each row belongs to one teacher via teacher_id. */
   CREATE TABLE IF NOT EXISTS students (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     fullname    TEXT    NOT NULL,
@@ -62,11 +70,9 @@ db.exec(`
     FOREIGN KEY (teacher_id) REFERENCES users(id) ON DELETE CASCADE
   );
 
-  /*
-   * classes table now includes:
-   *   class_code  — unique 6-char code generated on creation (e.g. "KLA-7X2")
-   *                 Students enter this code to join the class.
-   */
+  /* ── classes ──
+     class_code  : unique 7-char token  e.g. "KLA-7X2"
+                   Students enter this code to enroll. */
   CREATE TABLE IF NOT EXISTS classes (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     title       TEXT    NOT NULL,
@@ -78,11 +84,10 @@ db.exec(`
     FOREIGN KEY (teacher_id) REFERENCES users(id) ON DELETE CASCADE
   );
 
-  /*
-   * class_enrollments — tracks which student user joined which class.
-   * UNIQUE(class_id, student_id) prevents a student from joining twice.
-   * ON DELETE CASCADE means removing a class also removes its enrollments.
-   */
+  /* ── class_enrollments ──
+     Links student user accounts to classes they have joined.
+     UNIQUE(class_id, student_id)  prevents duplicate enrollments.
+     ON DELETE CASCADE removes enrollments when a class is deleted. */
   CREATE TABLE IF NOT EXISTS class_enrollments (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     class_id   INTEGER NOT NULL,
@@ -94,20 +99,22 @@ db.exec(`
   );
 `);
 
-/* ─── Migrate: add class_code to existing classes rows ────────
-   If the database already existed before this update, existing
-   class rows will have an empty class_code string. We fill them
-   with a freshly generated code here.                          */
+// ── Migration : fill empty class_code on pre-existing rows ───────
+// If the DB existed before v2, rows have class_code = ''.
+// We generate a proper code for each one here.
 (function migrateClassCodes() {
-  const rows = db.prepare("SELECT id FROM classes WHERE class_code = '' OR class_code IS NULL").all();
-  for (const row of rows) {
+  const rows = db.prepare(
+    "SELECT id FROM classes WHERE class_code = '' OR class_code IS NULL"
+  ).all();
+  for (const r of rows) {
     db.prepare("UPDATE classes SET class_code=? WHERE id=?")
-      .run(generateCode(), row.id);
+      .run(generateCode(), r.id);
   }
-  if (rows.length) console.log(`✅  Migrated ${rows.length} existing class(es) with new codes`);
+  if (rows.length)
+    console.log(`✅  Migrated ${rows.length} class(es) — new codes assigned`);
 })();
 
-/* ─── Seed Default Admin ───────────────────────────────────── */
+// ── Seed default admin ────────────────────────────────────────────
 (function seedAdmin() {
   const exists = db.prepare("SELECT id FROM users WHERE role='admin' LIMIT 1").get();
   if (!exists) {
@@ -117,12 +124,14 @@ db.exec(`
   }
 })();
 
-/* ─── Middleware ───────────────────────────────────────────── */
+// ── Middleware ────────────────────────────────────────────────────
 app.use(cors());
 app.use(express.json());
-app.use(express.static(__dirname));
+app.use(express.static(__dirname));   // serves all HTML/CSS/JS files
 
-/* ─── Auth Middleware ──────────────────────────────────────── */
+// ── Auth middleware ───────────────────────────────────────────────
+// Reads "Authorization: Bearer <token>", verifies it, attaches
+// the decoded payload to  req.user  for downstream handlers.
 function auth(req, res, next) {
   const token = req.headers.authorization?.split(' ')[1];
   if (!token) return res.status(401).json({ error: 'No token provided.' });
@@ -134,41 +143,44 @@ function auth(req, res, next) {
   }
 }
 
-/* ─── Admin Middleware ─────────────────────────────────────── */
+// ── Admin middleware ──────────────────────────────────────────────
+// Must be stacked AFTER  auth().  Blocks anyone who isn't 'admin'.
 function adminOnly(req, res, next) {
   if (req.user.role !== 'admin')
     return res.status(403).json({ error: 'Admin access required.' });
   next();
 }
 
-/* ─── Code Generator ───────────────────────────────────────── */
+// ── Class-code generator ──────────────────────────────────────────
 /*
  * generateCode()
- * Creates a unique 6-character class code in the format "XXX-XXX"
- * using uppercase letters and digits.
- * Example output: "KLA-7X2", "BM3-9QA"
+ * Produces a unique 7-character code in the format  "XXX-XXX".
  *
- * It keeps regenerating until the code is not already in the DB,
- * ensuring every class code is truly unique.
+ * Character set: uppercase letters + digits, with
+ *   0 / O / 1 / I  removed to avoid confusion when reading aloud.
+ *
+ * The loop retries until the code doesn't already exist in the DB,
+ * guaranteeing global uniqueness.
  */
 function generateCode() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O/1/I to avoid confusion
-  function rand(n) {
+  const CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  function rnd(n) {
     let s = '';
-    for (let i = 0; i < n; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    for (let i = 0; i < n; i++)
+      s += CHARS[Math.floor(Math.random() * CHARS.length)];
     return s;
   }
   let code;
-  do {
-    code = rand(3) + '-' + rand(3);
-  } while (db.prepare("SELECT id FROM classes WHERE class_code=?").get(code));
+  do { code = rnd(3) + '-' + rnd(3); }
+  while (db.prepare("SELECT id FROM classes WHERE class_code=?").get(code));
   return code;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   AUTH ROUTES
-══════════════════════════════════════════════════════════════ */
+/* ================================================================
+   AUTH  ROUTES
+================================================================ */
 
+// POST /api/auth/register
 app.post('/api/auth/register', (req, res) => {
   const { fullname, email, password, role } = req.body;
   if (!fullname || !email || !password || !role)
@@ -177,14 +189,14 @@ app.post('/api/auth/register', (req, res) => {
     return res.status(400).json({ error: 'Password must be at least 6 characters.' });
   if (role === 'admin')
     return res.status(403).json({ error: 'Cannot self-register as admin.' });
-  if (!['teacher','student'].includes(role))
+  if (!['teacher', 'student'].includes(role))
     return res.status(400).json({ error: 'Role must be teacher or student.' });
 
   try {
-    const result = db.prepare(
+    const r = db.prepare(
       'INSERT INTO users (fullname,email,password,role) VALUES (?,?,?,?)'
     ).run(fullname, email, bcrypt.hashSync(password, 10), role);
-    res.status(201).json({ message: 'Account created!', userId: result.lastInsertRowid });
+    res.status(201).json({ message: 'Account created!', userId: r.lastInsertRowid });
   } catch (err) {
     if (err.message.includes('UNIQUE constraint failed'))
       return res.status(400).json({ error: 'Email already registered.' });
@@ -192,6 +204,7 @@ app.post('/api/auth/register', (req, res) => {
   }
 });
 
+// POST /api/auth/login
 app.post('/api/auth/login', (req, res) => {
   const { email, password } = req.body;
   if (!email || !password)
@@ -203,15 +216,17 @@ app.post('/api/auth/login', (req, res) => {
 
   const token = jwt.sign(
     { id: user.id, email: user.email, role: user.role, fullname: user.fullname },
-    JWT_SECRET,
-    { expiresIn: '24h' }
+    JWT_SECRET, { expiresIn: '24h' }
   );
-  res.json({ token, user: { id: user.id, fullname: user.fullname, email: user.email, role: user.role } });
+  res.json({
+    token,
+    user: { id: user.id, fullname: user.fullname, email: user.email, role: user.role }
+  });
 });
 
-/* ══════════════════════════════════════════════════════════════
-   TEACHER — STUDENT RECORDS
-══════════════════════════════════════════════════════════════ */
+/* ================================================================
+   TEACHER — STUDENT ROSTER ROUTES
+================================================================ */
 
 app.get('/api/students', auth, (req, res) => {
   res.json(db.prepare(
@@ -221,10 +236,11 @@ app.get('/api/students', auth, (req, res) => {
 
 app.post('/api/students', auth, (req, res) => {
   const { fullname, email, grade, subject } = req.body;
-  if (!fullname || !email) return res.status(400).json({ error: 'Name and email required.' });
+  if (!fullname || !email)
+    return res.status(400).json({ error: 'Name and email required.' });
   const r = db.prepare(
     'INSERT INTO students (fullname,email,grade,subject,teacher_id) VALUES (?,?,?,?,?)'
-  ).run(fullname, email, grade||'', subject||'', req.user.id);
+  ).run(fullname, email, grade || '', subject || '', req.user.id);
   res.status(201).json(db.prepare('SELECT * FROM students WHERE id=?').get(r.lastInsertRowid));
 });
 
@@ -232,7 +248,8 @@ app.put('/api/students/:id', auth, (req, res) => {
   const { fullname, email, grade, subject, status } = req.body;
   const r = db.prepare(
     'UPDATE students SET fullname=?,email=?,grade=?,subject=?,status=? WHERE id=? AND teacher_id=?'
-  ).run(fullname, email, grade||'', subject||'', status||'active', req.params.id, req.user.id);
+  ).run(fullname, email, grade || '', subject || '', status || 'active',
+        req.params.id, req.user.id);
   if (!r.changes) return res.status(404).json({ error: 'Student not found.' });
   res.json(db.prepare('SELECT * FROM students WHERE id=?').get(req.params.id));
 });
@@ -244,64 +261,57 @@ app.delete('/api/students/:id', auth, (req, res) => {
   res.json({ message: 'Student deleted.' });
 });
 
-/* ══════════════════════════════════════════════════════════════
-   CLASSES ROUTES
-══════════════════════════════════════════════════════════════ */
+/* ================================================================
+   CLASSES  ROUTES
+================================================================ */
 
 /*
  * GET /api/classes
- * For TEACHERS → returns their own classes with member count.
- * For STUDENTS → returns classes they have enrolled in.
+ *   Teacher  → own classes, with enrolled member count
+ *   Student  → classes they have joined (via class_enrollments)
  */
 app.get('/api/classes', auth, (req, res) => {
   if (req.user.role === 'student') {
-    // Student: show enrolled classes, joined via class_enrollments
-    const rows = db.prepare(`
-      SELECT c.*, u.fullname AS teacher_name,
+    return res.json(db.prepare(`
+      SELECT c.*,
+             u.fullname AS teacher_name,
              (SELECT COUNT(*) FROM class_enrollments WHERE class_id = c.id) AS member_count
       FROM   classes c
-      JOIN   class_enrollments ce ON ce.class_id = c.id
-      JOIN   users u ON u.id = c.teacher_id
+      JOIN   class_enrollments ce ON ce.class_id  = c.id
+      JOIN   users u              ON u.id          = c.teacher_id
       WHERE  ce.student_id = ?
       ORDER  BY ce.joined_at DESC
-    `).all(req.user.id);
-    return res.json(rows);
+    `).all(req.user.id));
   }
-
-  // Teacher: show their own classes with member count
-  const rows = db.prepare(`
+  res.json(db.prepare(`
     SELECT c.*,
            (SELECT COUNT(*) FROM class_enrollments WHERE class_id = c.id) AS member_count
     FROM   classes c
     WHERE  c.teacher_id = ?
     ORDER  BY c.created_at DESC
-  `).all(req.user.id);
-  res.json(rows);
+  `).all(req.user.id));
 });
 
 /*
  * POST /api/classes
- * Creates a new class with an auto-generated unique class_code.
+ * Creates a new class. A unique class_code is generated automatically.
  */
 app.post('/api/classes', auth, (req, res) => {
   const { title, description, schedule } = req.body;
   if (!title) return res.status(400).json({ error: 'Title required.' });
 
-  const code = generateCode(); // auto-generate a unique class code
+  const code = generateCode();
   const r = db.prepare(
     'INSERT INTO classes (title,description,schedule,class_code,teacher_id) VALUES (?,?,?,?,?)'
-  ).run(title, description||'', schedule||'', code, req.user.id);
+  ).run(title, description || '', schedule || '', code, req.user.id);
 
   const created = db.prepare(`
-    SELECT c.*, 0 AS member_count FROM classes c WHERE c.id=?
+    SELECT c.*, 0 AS member_count FROM classes c WHERE c.id = ?
   `).get(r.lastInsertRowid);
   res.status(201).json(created);
 });
 
-/*
- * DELETE /api/classes/:id
- * Deletes a class (and all its enrollments via CASCADE).
- */
+// DELETE /api/classes/:id  — teacher deletes their own class
 app.delete('/api/classes/:id', auth, (req, res) => {
   db.prepare('DELETE FROM classes WHERE id=? AND teacher_id=?')
     .run(req.params.id, req.user.id);
@@ -310,36 +320,32 @@ app.delete('/api/classes/:id', auth, (req, res) => {
 
 /*
  * POST /api/classes/join
- * Student submits a class code to enroll in the class.
+ * Student submits a class code to enroll.
  * Body: { code }
  *
- * Steps:
- *   1. Find the class with that code
- *   2. Check the student isn't already enrolled
- *   3. Insert into class_enrollments
+ * Flow:
+ *  1. Normalise the code to uppercase
+ *  2. Look up the class
+ *  3. Guard: teacher cannot join their own class
+ *  4. INSERT OR IGNORE into class_enrollments (idempotent)
+ *  5. Return full class object so the UI updates immediately
  */
 app.post('/api/classes/join', auth, (req, res) => {
   const { code } = req.body;
   if (!code) return res.status(400).json({ error: 'Class code is required.' });
 
-  // Codes are case-insensitive — normalize to uppercase
-  const normalizedCode = code.trim().toUpperCase();
-
-  // Find the class
-  const cls = db.prepare('SELECT * FROM classes WHERE class_code=?').get(normalizedCode);
-  if (!cls) return res.status(404).json({ error: 'Invalid class code. Please check and try again.' });
-
-  // Prevent a teacher from joining their own class as a student
+  const clean = code.trim().toUpperCase();
+  const cls   = db.prepare('SELECT * FROM classes WHERE class_code=?').get(clean);
+  if (!cls)
+    return res.status(404).json({ error: 'Invalid class code. Please check and try again.' });
   if (cls.teacher_id === req.user.id)
     return res.status(400).json({ error: 'You cannot join your own class.' });
 
   try {
-    // INSERT OR IGNORE silently skips if the enrollment already exists
     db.prepare(
-      'INSERT OR IGNORE INTO class_enrollments (class_id, student_id) VALUES (?, ?)'
+      'INSERT OR IGNORE INTO class_enrollments (class_id,student_id) VALUES (?,?)'
     ).run(cls.id, req.user.id);
 
-    // Return the full class details so the UI can add the card immediately
     const full = db.prepare(`
       SELECT c.*, u.fullname AS teacher_name,
              (SELECT COUNT(*) FROM class_enrollments WHERE class_id = c.id) AS member_count
@@ -349,15 +355,12 @@ app.post('/api/classes/join', auth, (req, res) => {
     `).get(cls.id);
 
     res.json({ message: `Successfully joined "${cls.title}"!`, class: full });
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'Failed to join class.' });
   }
 });
 
-/*
- * DELETE /api/classes/leave/:id
- * Student leaves (unenrolls from) a class.
- */
+// DELETE /api/classes/leave/:id  — student leaves a class
 app.delete('/api/classes/leave/:id', auth, (req, res) => {
   db.prepare('DELETE FROM class_enrollments WHERE class_id=? AND student_id=?')
     .run(req.params.id, req.user.id);
@@ -366,10 +369,9 @@ app.delete('/api/classes/leave/:id', auth, (req, res) => {
 
 /*
  * GET /api/classes/:id/members
- * Teacher fetches the list of students enrolled in one of their classes.
+ * Teacher fetches the enrolled student list for one of their classes.
  */
 app.get('/api/classes/:id/members', auth, (req, res) => {
-  // Verify the class belongs to this teacher
   const cls = db.prepare('SELECT * FROM classes WHERE id=? AND teacher_id=?')
     .get(req.params.id, req.user.id);
   if (!cls) return res.status(404).json({ error: 'Class not found.' });
@@ -387,7 +389,7 @@ app.get('/api/classes/:id/members', auth, (req, res) => {
 
 /*
  * POST /api/classes/:id/regenerate-code
- * Teacher requests a fresh class code (e.g. after sharing by mistake).
+ * Teacher requests a fresh class code.  The old code immediately stops working.
  */
 app.post('/api/classes/:id/regenerate-code', auth, (req, res) => {
   const cls = db.prepare('SELECT * FROM classes WHERE id=? AND teacher_id=?')
@@ -399,19 +401,16 @@ app.post('/api/classes/:id/regenerate-code', auth, (req, res) => {
   res.json({ message: 'Code regenerated.', class_code: newCode });
 });
 
-/* ══════════════════════════════════════════════════════════════
+/* ================================================================
    STATS
-══════════════════════════════════════════════════════════════ */
+================================================================ */
 
 app.get('/api/stats', auth, (req, res) => {
   const uid = req.user.id;
   if (req.user.role === 'student') {
-    // Student stats: classes joined + classmates
     return res.json({
       total:    db.prepare("SELECT COUNT(*) AS c FROM class_enrollments WHERE student_id=?").get(uid).c,
-      active:   0,
-      subjects: 0,
-      recent:   0,
+      active:   0, subjects: 0, recent: 0
     });
   }
   res.json({
@@ -422,9 +421,9 @@ app.get('/api/stats', auth, (req, res) => {
   });
 });
 
-/* ══════════════════════════════════════════════════════════════
-   ADMIN ROUTES
-══════════════════════════════════════════════════════════════ */
+/* ================================================================
+   ADMIN  ROUTES   (auth + adminOnly)
+================================================================ */
 
 app.get('/api/admin/stats', auth, adminOnly, (req, res) => {
   res.json({
@@ -445,7 +444,7 @@ app.get('/api/admin/users', auth, adminOnly, (req, res) => {
 
 app.put('/api/admin/users/:id/role', auth, adminOnly, (req, res) => {
   const { role } = req.body;
-  if (!['student','teacher','admin'].includes(role))
+  if (!['student', 'teacher', 'admin'].includes(role))
     return res.status(400).json({ error: 'Invalid role.' });
   if (parseInt(req.params.id) === req.user.id)
     return res.status(400).json({ error: 'Cannot change your own role.' });
@@ -483,15 +482,15 @@ app.delete('/api/admin/students/:id', auth, adminOnly, (req, res) => {
   res.json({ message: 'Record deleted.' });
 });
 
-/* ─── Catch-all ─────────────────────────────────────────────── */
+// ── Catch-all: serve landing page ─────────────────────────────────
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'landing.html'));
 });
 
-/* ─── Start ──────────────────────────────────────────────────── */
+// ── Start ──────────────────────────────────────────────────────────
 app.listen(PORT, () => {
-  console.log('\n========================================');
-  console.log(`  KLASEKO running → http://localhost:${PORT}`);
-  console.log('  Admin: admin@klaseko.com / admin123');
-  console.log('========================================\n');
+  console.log('\n' + '='.repeat(42));
+  console.log(`  KLASEKO v2  →  http://localhost:${PORT}`);
+  console.log('  Admin : admin@klaseko.com / admin123');
+  console.log('='.repeat(42) + '\n');
 });

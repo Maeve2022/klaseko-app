@@ -10,9 +10,7 @@
 </head>
 <body class="dash-page">
 
-  <!-- ══════════════════════════════════════
-       SIDEBAR
-  ══════════════════════════════════════ -->
+  <!-- ═══════════ SIDEBAR ═══════════ -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar__brand">
       <div class="brand-icon brand-icon--sm">K</div>
@@ -23,21 +21,18 @@
       <a href="#" class="nav-item active" data-section="dashboard" onclick="navigate('dashboard',this)">
         <span class="nav-icon">🏠</span> Dashboard
       </a>
-      <!-- Teacher-only nav items -->
       <a href="#" class="nav-item teacher-only hidden" data-section="students" onclick="navigate('students',this)">
         <span class="nav-icon">👥</span> Students
       </a>
       <a href="#" class="nav-item" data-section="classes" onclick="navigate('classes',this)">
         <span class="nav-icon">📚</span> Classes
       </a>
-      <!-- Student-only nav items -->
       <a href="#" class="nav-item student-only hidden" data-section="join" onclick="navigate('join',this)">
         <span class="nav-icon">🔑</span> Join a Class
       </a>
       <a href="#" class="nav-item" data-section="profile" onclick="navigate('profile',this)">
         <span class="nav-icon">👤</span> Profile
       </a>
-      <!-- Admin-only -->
       <div class="nav-divider hidden" id="admin-divider">Admin</div>
       <a href="#" class="nav-item nav-item--admin hidden" id="admin-nav"
          data-section="admin" onclick="navigate('admin',this)">
@@ -50,9 +45,7 @@
     </button>
   </aside>
 
-  <!-- ══════════════════════════════════════
-       MAIN BODY
-  ══════════════════════════════════════ -->
+  <!-- ═══════════ MAIN BODY ═══════════ -->
   <div class="dash-body">
 
     <header class="topbar">
@@ -65,9 +58,7 @@
       </div>
     </header>
 
-    <!-- ────────────────────────────────────
-         SECTION: Dashboard Overview
-    ──────────────────────────────────── -->
+    <!-- ─── DASHBOARD OVERVIEW ─── -->
     <main class="dash-content" id="section-dashboard">
       <div class="section-header">
         <div>
@@ -96,7 +87,7 @@
         </div>
       </div>
 
-      <!-- Student stats (different cards) -->
+      <!-- Student stats -->
       <div class="stats-grid hidden" id="student-stats">
         <div class="stat-card">
           <div class="stat-icon" style="background:#EFF6FF;">📚</div>
@@ -113,15 +104,11 @@
 
       <div class="quick-actions">
         <h3 class="quick-title">Quick Actions</h3>
-        <div class="quick-grid" id="quick-grid">
-          <!-- Filled by JS based on role -->
-        </div>
+        <div class="quick-grid" id="quick-grid"></div>
       </div>
     </main>
 
-    <!-- ────────────────────────────────────
-         SECTION: Students  (teacher only)
-    ──────────────────────────────────── -->
+    <!-- ─── STUDENTS  (teacher only) ─── -->
     <main class="dash-content hidden" id="section-students">
       <div class="section-header">
         <div><h2 class="section-title">Students</h2><p class="section-sub">Manage your student records</p></div>
@@ -144,18 +131,13 @@
       </div>
     </main>
 
-    <!-- ────────────────────────────────────
-         SECTION: Classes
-         Teacher: sees their classes + class codes
-         Student: sees enrolled classes
-    ──────────────────────────────────── -->
+    <!-- ─── CLASSES ─── -->
     <main class="dash-content hidden" id="section-classes">
       <div class="section-header">
         <div>
           <h2 class="section-title">Classes</h2>
           <p class="section-sub" id="classes-subtitle">Your class sessions</p>
         </div>
-        <!-- Only teachers see the Create button -->
         <button class="btn btn--primary teacher-only hidden" onclick="openClassModal()">+ Create Class</button>
       </div>
       <div class="classes-grid" id="classes-grid">
@@ -163,9 +145,7 @@
       </div>
     </main>
 
-    <!-- ────────────────────────────────────
-         SECTION: Join a Class  (student only)
-    ──────────────────────────────────── -->
+    <!-- ─── JOIN A CLASS  (student only) ─── -->
     <main class="dash-content hidden" id="section-join">
       <div class="section-header">
         <div>
@@ -174,27 +154,27 @@
         </div>
       </div>
 
-      <!-- Join form -->
       <div class="join-box">
         <div class="join-box__icon">🔑</div>
         <h3 class="join-box__title">Enter Your Class Code</h3>
         <p class="join-box__desc">
           Your teacher will share a code that looks like <strong>ABC-123</strong>.<br>
-          Type it below and click Join.
+          Type it below and click <strong>Join Class</strong>.
         </p>
 
-        <div id="join-msg" class="msg-box hidden" style="margin-bottom:16px;"></div>
+        <div id="join-msg" class="msg-box hidden" style="margin-bottom:16px;text-align:left;"></div>
 
         <div class="join-input-row">
           <input
             class="form-input join-code-input"
             type="text"
             id="class-code-input"
-            placeholder="e.g. KLA-7X2"
+            placeholder="ABC-123"
             maxlength="7"
             autocomplete="off"
             spellcheck="false"
-            oninput="formatCodeInput(this)"
+            oninput="fmtCode(this)"
+            onkeydown="if(event.key==='Enter')joinClass()"
           >
           <button class="btn btn--primary" id="join-btn" onclick="joinClass()">
             Join Class
@@ -202,18 +182,15 @@
         </div>
       </div>
 
-      <!-- Enrolled classes shown below -->
       <div style="margin-top:36px;">
-        <h3 style="font-weight:700;font-size:1rem;margin-bottom:16px;">Your Enrolled Classes</h3>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:16px;">My Enrolled Classes</h3>
         <div class="classes-grid" id="enrolled-grid">
           <p style="color:#94A3B8;">You haven't joined any classes yet.</p>
         </div>
       </div>
     </main>
 
-    <!-- ────────────────────────────────────
-         SECTION: Profile
-    ──────────────────────────────────── -->
+    <!-- ─── PROFILE ─── -->
     <main class="dash-content hidden" id="section-profile">
       <div class="section-header"><h2 class="section-title">My Profile</h2></div>
       <div class="profile-card">
@@ -221,14 +198,12 @@
         <div>
           <div class="profile-name"  id="profile-name">–</div>
           <div class="profile-email" id="profile-email">–</div>
-          <div class="profile-role badge" id="profile-role" style="margin-top:10px;">–</div>
+          <div class="badge" id="profile-role" style="margin-top:10px;display:inline-block;">–</div>
         </div>
       </div>
     </main>
 
-    <!-- ────────────────────────────────────
-         SECTION: Admin Panel
-    ──────────────────────────────────── -->
+    <!-- ─── ADMIN PANEL ─── -->
     <main class="dash-content hidden" id="section-admin">
       <div class="section-header">
         <div><h2 class="section-title">Admin Panel</h2><p class="section-sub">Platform-wide management</p></div>
@@ -241,10 +216,12 @@
         <div class="stat-card"><div class="stat-icon" style="background:#FDF4FF;">📋</div><div><div class="stat-value" id="a-records">–</div><div class="stat-label">Student Records</div></div></div>
         <div class="stat-card"><div class="stat-icon" style="background:#ECFDF5;">📚</div><div><div class="stat-value" id="a-classes">–</div><div class="stat-label">Classes</div></div></div>
       </div>
+
       <div class="admin-tabs">
         <button class="tab-btn active" id="tab-users-btn"   onclick="switchTab('users')">All Users</button>
         <button class="tab-btn"        id="tab-records-btn" onclick="switchTab('records')">All Student Records</button>
       </div>
+
       <div id="tab-users">
         <div class="search-wrap" style="margin-top:16px;">
           <input class="search-bar" type="text" id="user-search" placeholder="🔍  Search users…" oninput="filterUsers()">
@@ -256,6 +233,7 @@
           </table>
         </div>
       </div>
+
       <div id="tab-records" class="hidden">
         <div class="search-wrap" style="margin-top:16px;">
           <input class="search-bar" type="text" id="record-search" placeholder="🔍  Search records…" oninput="filterRecords()">
@@ -270,9 +248,7 @@
     </main>
   </div><!-- /.dash-body -->
 
-  <!-- ══════════════════════════════════════
-       MODAL: Add / Edit Student
-  ══════════════════════════════════════ -->
+  <!-- ═══════════ MODAL: Add/Edit Student ═══════════ -->
   <div class="modal-overlay hidden" id="student-modal">
     <div class="modal">
       <div class="modal__header">
@@ -313,9 +289,7 @@
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════
-       MODAL: Create Class
-  ══════════════════════════════════════ -->
+  <!-- ═══════════ MODAL: Create Class ═══════════ -->
   <div class="modal-overlay hidden" id="class-modal">
     <div class="modal">
       <div class="modal__header">
@@ -334,9 +308,8 @@
         <label class="form-label">Schedule</label>
         <input class="form-input" type="text" id="c-sched" placeholder="e.g. Mon/Wed 9:00–10:00 AM">
       </div>
-      <p style="font-size:.82rem;color:#64748B;margin-top:-6px;margin-bottom:20px;">
-        📌 A unique class code will be automatically generated after creating the class.
-        Share it with your students so they can join.
+      <p style="font-size:.82rem;color:#64748B;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:10px 14px;margin-top:-4px;">
+        📌 A unique <strong>class code</strong> is generated automatically. Share it with your students so they can join.
       </p>
       <div class="modal__footer">
         <button class="btn btn--ghost" onclick="closeModal('class-modal')">Cancel</button>
@@ -345,42 +318,40 @@
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════
-       MODAL: Class Members  (teacher)
-  ══════════════════════════════════════ -->
+  <!-- ═══════════ MODAL: Class Members (teacher) ═══════════ -->
   <div class="modal-overlay hidden" id="members-modal">
     <div class="modal" style="max-width:560px;">
       <div class="modal__header">
         <div>
-          <h3 class="modal__title" id="members-modal-title">Class Members</h3>
-          <p style="font-size:.82rem;color:#64748B;margin-top:4px;" id="members-modal-sub"></p>
+          <h3 class="modal__title" id="members-title">Class Members</h3>
+          <p style="font-size:.82rem;color:#64748B;margin-top:3px;" id="members-sub"></p>
         </div>
         <button class="modal__close" onclick="closeModal('members-modal')">✕</button>
       </div>
 
-      <!-- Class code display with copy + regenerate -->
-      <div class="class-code-banner" id="members-code-banner">
+      <!-- Code banner -->
+      <div class="code-banner">
         <div>
-          <div style="font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748B;margin-bottom:6px;">Class Code</div>
-          <div class="class-code-big" id="members-code-display">---</div>
-          <div style="font-size:.78rem;color:#94A3B8;margin-top:4px;">Share this code with your students</div>
+          <div class="code-banner__label">Class Code</div>
+          <div class="code-banner__big" id="banner-code">———</div>
+          <div class="code-banner__hint">Share this with your students</div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <button class="btn btn--primary" style="padding:8px 16px;font-size:.82rem;" onclick="copyCode()" id="copy-code-btn">
+        <div class="code-banner__btns">
+          <button class="btn btn--primary" style="padding:8px 16px;font-size:.82rem;" id="copy-btn" onclick="copyCode()">
             📋 Copy Code
           </button>
-          <button class="act-btn act-btn--warn" style="text-align:center;" onclick="regenCode()">
+          <button class="act-btn act-btn--warn" style="padding:6px 12px;text-align:center;font-size:.78rem;" onclick="regenCode()">
             🔄 New Code
           </button>
         </div>
       </div>
 
-      <!-- Members list -->
+      <!-- Member list -->
       <div style="margin-top:20px;">
         <div style="font-weight:700;font-size:.9rem;margin-bottom:12px;">
-          Enrolled Students (<span id="members-count">0</span>)
+          Enrolled Students (<span id="member-count">0</span>)
         </div>
-        <div id="members-list">
+        <div id="member-list">
           <p style="color:#94A3B8;text-align:center;padding:24px 0;">No students have joined yet.</p>
         </div>
       </div>
@@ -391,9 +362,7 @@
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════
-       MODAL: Change Role  (admin)
-  ══════════════════════════════════════ -->
+  <!-- ═══════════ MODAL: Change Role (admin) ═══════════ -->
   <div class="modal-overlay hidden" id="role-modal">
     <div class="modal">
       <div class="modal__header">
@@ -417,9 +386,7 @@
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════
-       MODAL: Reset Password  (admin)
-  ══════════════════════════════════════ -->
+  <!-- ═══════════ MODAL: Reset Password (admin) ═══════════ -->
   <div class="modal-overlay hidden" id="pwd-modal">
     <div class="modal">
       <div class="modal__header">
@@ -444,36 +411,37 @@
 
   <script src="script.js"></script>
   <script>
-    /* ─── State ──────────────────────────── */
-    let currentUser   = null;
-    let allStudents   = [];
-    let allUsers      = [];
-    let allRecords    = [];
-    let editingUserId = null;
-    let viewingClassId= null;   // Which class is open in members modal
-    let viewingClassCode = '';  // Current class code shown in modal
+    /* ───────── state ───────── */
+    let currentUser    = null;
+    let allStudents    = [];
+    let allUsers       = [];
+    let allRecords     = [];
+    let editingUserId  = null;
+    let viewClassId    = null;
+    let viewClassCode  = '';
 
+    /* ───────── auth guard ───────── */
     const token = localStorage.getItem('klaseko_token');
     if (!token) window.location.href = 'index.html';
 
-    /* ─── Init ───────────────────────────── */
+    /* ───────── init ───────── */
     window.addEventListener('DOMContentLoaded', () => {
       currentUser = JSON.parse(localStorage.getItem('klaseko_user') || '{}');
       const role  = currentUser.role;
 
+      // Populate header + profile
       document.getElementById('user-name').textContent      = currentUser.fullname || 'User';
       document.getElementById('user-avatar').textContent    = (currentUser.fullname||'U')[0].toUpperCase();
       document.getElementById('profile-avatar').textContent = (currentUser.fullname||'U')[0].toUpperCase();
-      document.getElementById('profile-name').textContent   = currentUser.fullname  || '–';
-      document.getElementById('profile-email').textContent  = currentUser.email     || '–';
+      document.getElementById('profile-name').textContent   = currentUser.fullname || '–';
+      document.getElementById('profile-email').textContent  = currentUser.email    || '–';
       document.getElementById('profile-role').textContent   = role || '–';
 
-      const h  = new Date().getHours();
-      const gr = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+      const h = new Date().getHours();
       document.getElementById('greeting-text').textContent =
-        `${gr}, ${(currentUser.fullname||'there').split(' ')[0]}!`;
+        `${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}, ${(currentUser.fullname||'there').split(' ')[0]}!`;
 
-      // Show/hide role-specific elements
+      // Role-based UI setup
       if (role === 'admin') {
         document.getElementById('admin-nav').classList.remove('hidden');
         document.getElementById('admin-divider').classList.remove('hidden');
@@ -481,8 +449,7 @@
       }
       if (role === 'teacher') {
         document.querySelectorAll('.teacher-only').forEach(el => el.classList.remove('hidden'));
-        document.getElementById('classes-subtitle').textContent = 'Your class sessions — share the code with students';
-        // Teacher quick actions
+        document.getElementById('classes-subtitle').textContent = 'Your classes — share the code with students';
         document.getElementById('quick-grid').innerHTML = `
           <button class="quick-btn" onclick="navigate('students',null);openAddModal()">➕ Add Student</button>
           <button class="quick-btn" onclick="navigate('classes',null);openClassModal()">📝 Create Class</button>
@@ -494,7 +461,6 @@
       if (role === 'student') {
         document.querySelectorAll('.student-only').forEach(el => el.classList.remove('hidden'));
         document.getElementById('classes-subtitle').textContent = 'Classes you have joined';
-        // Student quick actions
         document.getElementById('quick-grid').innerHTML = `
           <button class="quick-btn" onclick="navigate('join',null)">🔑 Join a Class</button>
           <button class="quick-btn" onclick="navigate('classes',null)">📚 My Classes</button>
@@ -510,43 +476,36 @@
       if (role === 'student') loadEnrolledClasses();
     });
 
-    /* ─── Navigation ─────────────────────── */
+    /* ───────── navigation ───────── */
     function navigate(section, el) {
       document.querySelectorAll('.dash-content').forEach(s => s.classList.add('hidden'));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       document.getElementById(`section-${section}`).classList.remove('hidden');
-      if (el) el.classList.add('active');
-      else {
-        const lnk = document.querySelector(`[data-section="${section}"]`);
-        if (lnk) lnk.classList.add('active');
-      }
+      (el || document.querySelector(`[data-section="${section}"]`))?.classList.add('active');
       const titles = { dashboard:'Dashboard', students:'Students', classes:'Classes',
                        join:'Join a Class', profile:'Profile', admin:'Admin Panel' };
       document.getElementById('page-title').textContent = titles[section] || section;
       if (section === 'admin') { loadAdminStats(); loadUsers(); loadAllRecords(); }
       return false;
     }
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('sidebar--open'); }
 
-    function toggleSidebar() {
-      document.getElementById('sidebar').classList.toggle('sidebar--open');
-    }
-
-    /* ─── API Helper ─────────────────────── */
-    async function api(endpoint, method = 'GET', body = null) {
+    /* ───────── api helper ───────── */
+    async function api(url, method = 'GET', body = null) {
       const opts = {
         method,
         headers: { 'Content-Type':'application/json', 'Authorization':`Bearer ${token}` }
       };
       if (body) opts.body = JSON.stringify(body);
-      const res  = await fetch(endpoint, opts);
+      const res  = await fetch(url, opts);
       const data = await res.json();
       if (res.status === 401) { logout(); return null; }
       return { ok: res.ok, data };
     }
 
-    /* ══════════════════════════════════════
+    /* ═══════════════════════════════
        STATS
-    ══════════════════════════════════════ */
+    ═══════════════════════════════ */
     async function loadStats() {
       const r = await api('/api/stats');
       if (!r?.ok) return;
@@ -560,9 +519,9 @@
       }
     }
 
-    /* ══════════════════════════════════════
+    /* ═══════════════════════════════
        TEACHER — STUDENTS
-    ══════════════════════════════════════ */
+    ═══════════════════════════════ */
     async function loadStudents() {
       if (currentUser.role !== 'teacher') return;
       const r = await api('/api/students');
@@ -580,14 +539,14 @@
       tbody.innerHTML = list.map((s,i) => `
         <tr>
           <td class="td-num">${i+1}</td>
-          <td class="td-name">${esc(s.fullname)}</td>
-          <td class="td-email">${esc(s.email)}</td>
-          <td>${esc(s.grade)||'<span class="dim">–</span>'}</td>
-          <td>${esc(s.subject)||'<span class="dim">–</span>'}</td>
+          <td class="td-name">${e(s.fullname)}</td>
+          <td class="td-email">${e(s.email)}</td>
+          <td>${e(s.grade)||'<span class="dim">–</span>'}</td>
+          <td>${e(s.subject)||'<span class="dim">–</span>'}</td>
           <td><span class="badge badge--${s.status}">${s.status}</span></td>
           <td class="td-actions">
             <button class="act-btn act-btn--edit" onclick='openEditModal(${JSON.stringify(s)})'>Edit</button>
-            <button class="act-btn act-btn--del"  onclick="deleteStudent(${s.id},'${esc(s.fullname)}')">Delete</button>
+            <button class="act-btn act-btn--del"  onclick="deleteStudent(${s.id},'${e(s.fullname)}')">Delete</button>
           </td>
         </tr>`).join('');
     }
@@ -595,8 +554,7 @@
     function filterStudents() {
       const q = document.getElementById('student-search').value.toLowerCase();
       renderStudents(allStudents.filter(s =>
-        s.fullname.toLowerCase().includes(q)||s.email.toLowerCase().includes(q)||
-        (s.grade||'').toLowerCase().includes(q)||(s.subject||'').toLowerCase().includes(q)
+        [s.fullname,s.email,s.grade||'',s.subject||''].some(v=>v.toLowerCase().includes(q))
       ));
     }
 
@@ -604,7 +562,7 @@
       document.getElementById('modal-title').textContent = 'Add Student';
       document.getElementById('save-btn').textContent    = 'Save Student';
       document.getElementById('edit-id').value = '';
-      ['s-name','s-email','s-grade','s-subject'].forEach(id => document.getElementById(id).value='');
+      ['s-name','s-email','s-grade','s-subject'].forEach(id => document.getElementById(id).value = '');
       document.getElementById('s-status').value = 'active';
       document.getElementById('status-group').style.display = 'none';
       hideMsg('modal-msg');
@@ -617,9 +575,9 @@
       document.getElementById('edit-id').value   = s.id;
       document.getElementById('s-name').value    = s.fullname;
       document.getElementById('s-email').value   = s.email;
-      document.getElementById('s-grade').value   = s.grade||'';
-      document.getElementById('s-subject').value = s.subject||'';
-      document.getElementById('s-status').value  = s.status||'active';
+      document.getElementById('s-grade').value   = s.grade   || '';
+      document.getElementById('s-subject').value = s.subject || '';
+      document.getElementById('s-status').value  = s.status  || 'active';
       document.getElementById('status-group').style.display = 'block';
       hideMsg('modal-msg');
       document.getElementById('student-modal').classList.remove('hidden');
@@ -627,80 +585,71 @@
 
     async function saveStudent() {
       const id = document.getElementById('edit-id').value;
-      const payload = {
+      const pl = {
         fullname: document.getElementById('s-name').value.trim(),
         email:    document.getElementById('s-email').value.trim(),
         grade:    document.getElementById('s-grade').value.trim(),
         subject:  document.getElementById('s-subject').value.trim(),
         status:   document.getElementById('s-status').value
       };
-      if (!payload.fullname||!payload.email)
+      if (!pl.fullname || !pl.email)
         return showMsg('Name and email are required.','error','modal-msg');
       const btn = document.getElementById('save-btn');
       btn.disabled = true;
       try {
-        const r = id
-          ? await api(`/api/students/${id}`,'PUT',payload)
-          : await api('/api/students','POST',payload);
-        if (!r?.ok){ showMsg(r.data.error||'Failed.','error','modal-msg'); return; }
+        const r = id ? await api(`/api/students/${id}`,'PUT',pl) : await api('/api/students','POST',pl);
+        if (!r?.ok) { showMsg(r.data.error||'Failed.','error','modal-msg'); return; }
         closeModal('student-modal');
         await loadStudents(); await loadStats();
-      } finally { btn.disabled=false; }
+      } finally { btn.disabled = false; }
     }
 
-    async function deleteStudent(id,name) {
+    async function deleteStudent(id, name) {
       if (!confirm(`Remove "${name}"?`)) return;
       const r = await api(`/api/students/${id}`,'DELETE');
-      if (r?.ok){ await loadStudents(); await loadStats(); }
+      if (r?.ok) { await loadStudents(); await loadStats(); }
     }
 
-    /* ══════════════════════════════════════
-       CLASSES  (Teacher view)
-    ══════════════════════════════════════ */
+    /* ═══════════════════════════════
+       TEACHER — CLASSES
+    ═══════════════════════════════ */
     async function loadClasses() {
-      if (currentUser.role === 'student') return; // students use loadEnrolledClasses
+      if (currentUser.role === 'student') return;
       const r = await api('/api/classes');
       if (!r?.ok) return;
       renderTeacherClasses(r.data);
     }
 
-    /*
-     * renderTeacherClasses(list)
-     * Each card shows the class title, description, schedule,
-     * the CLASS CODE in a badge, and a "Members" button.
-     */
     function renderTeacherClasses(list) {
       const grid = document.getElementById('classes-grid');
       if (!list.length) {
-        grid.innerHTML = `
-          <div class="empty-classes">
-            <div style="font-size:2.5rem;margin-bottom:12px;">📚</div>
-            <div style="font-weight:700;margin-bottom:6px;">No classes yet</div>
-            <div style="color:#94A3B8;font-size:.875rem;">Click "+ Create Class" to get started.</div>
-          </div>`;
+        grid.innerHTML = `<div class="empty-classes">
+          <div style="font-size:2.5rem;margin-bottom:12px;">📚</div>
+          <div style="font-weight:700;margin-bottom:6px;">No classes yet</div>
+          <div style="font-size:.875rem;">Click "+ Create Class" to get started.</div>
+        </div>`;
         return;
       }
       grid.innerHTML = list.map(c => `
         <div class="class-card">
           <div class="class-card__icon">📚</div>
           <div class="class-card__body">
-            <div class="class-card__title">${esc(c.title)}</div>
-            ${c.description ? `<div class="class-card__desc">${esc(c.description)}</div>` : ''}
-            ${c.schedule    ? `<div class="class-card__sched">🕐 ${esc(c.schedule)}</div>` : ''}
-
-            <!-- Class code badge — click to copy -->
+            <div class="class-card__title">${e(c.title)}</div>
+            ${c.description ? `<div class="class-card__desc">${e(c.description)}</div>` : ''}
+            ${c.schedule    ? `<div class="class-card__sched">🕐 ${e(c.schedule)}</div>` : ''}
             <div class="code-row">
-              <span class="code-badge" title="Click to copy" onclick="copyCodeDirect('${esc(c.class_code)}',this)">
-                🔑 ${esc(c.class_code)}
+              <span class="code-badge" title="Click to copy code"
+                onclick="copyInline('${e(c.class_code)}',this)">
+                🔑 ${e(c.class_code)}
               </span>
               <span class="member-pill">
-                👥 ${c.member_count} student${c.member_count !== 1 ? 's' : ''}
+                👥 ${c.member_count} student${c.member_count!==1?'s':''}
               </span>
             </div>
           </div>
           <div class="class-card__actions">
             <button class="act-btn act-btn--edit"
-              onclick="openMembersModal(${c.id},'${esc(c.title)}','${esc(c.class_code)}')">
+              onclick="openMembersModal(${c.id},'${e(c.title)}','${e(c.class_code)}')">
               👥 Members
             </button>
             <button class="act-btn act-btn--del" onclick="deleteClass(${c.id})">Delete</button>
@@ -709,18 +658,18 @@
     }
 
     function openClassModal() {
-      ['c-title','c-desc','c-sched'].forEach(id => document.getElementById(id).value='');
+      ['c-title','c-desc','c-sched'].forEach(id => document.getElementById(id).value = '');
       document.getElementById('class-modal').classList.remove('hidden');
     }
 
     async function saveClass() {
-      const payload = {
-        title:       document.getElementById('c-title').value.trim(),
+      const pl = {
+        title      : document.getElementById('c-title').value.trim(),
         description: document.getElementById('c-desc').value.trim(),
-        schedule:    document.getElementById('c-sched').value.trim()
+        schedule   : document.getElementById('c-sched').value.trim()
       };
-      if (!payload.title) return alert('Class title is required.');
-      const r = await api('/api/classes','POST',payload);
+      if (!pl.title) return alert('Class title is required.');
+      const r = await api('/api/classes','POST',pl);
       if (r?.ok) { closeModal('class-modal'); await loadClasses(); }
     }
 
@@ -730,17 +679,16 @@
       if (r?.ok) loadClasses();
     }
 
-    /* ══════════════════════════════════════
-       MEMBERS MODAL  (teacher)
-    ══════════════════════════════════════ */
+    /* ── Members modal ── */
     async function openMembersModal(classId, title, code) {
-      viewingClassId   = classId;
-      viewingClassCode = code;
-      document.getElementById('members-modal-title').textContent = title;
-      document.getElementById('members-modal-sub').textContent   = 'Enrolled student list';
-      document.getElementById('members-code-display').textContent = code;
-      document.getElementById('members-list').innerHTML = '<p style="color:#94A3B8;text-align:center;padding:20px 0;">Loading…</p>';
-      document.getElementById('members-count').textContent = '0';
+      viewClassId   = classId;
+      viewClassCode = code;
+      document.getElementById('members-title').textContent = title;
+      document.getElementById('members-sub').textContent   = 'Students enrolled in this class';
+      document.getElementById('banner-code').textContent   = code;
+      document.getElementById('member-count').textContent  = '0';
+      document.getElementById('member-list').innerHTML =
+        '<p style="color:#94A3B8;text-align:center;padding:20px 0;">Loading…</p>';
       document.getElementById('members-modal').classList.remove('hidden');
       await refreshMembers(classId);
     }
@@ -749,141 +697,125 @@
       const r = await api(`/api/classes/${classId}/members`);
       if (!r?.ok) return;
       const { members } = r.data;
-      document.getElementById('members-count').textContent = members.length;
+      document.getElementById('member-count').textContent = members.length;
       if (!members.length) {
-        document.getElementById('members-list').innerHTML =
+        document.getElementById('member-list').innerHTML =
           '<p style="color:#94A3B8;text-align:center;padding:24px 0;">No students have joined yet.<br>Share the class code above!</p>';
         return;
       }
-      document.getElementById('members-list').innerHTML = members.map((m,i) => `
+      document.getElementById('member-list').innerHTML = members.map(m => `
         <div class="member-row">
-          <div class="member-av" style="background:${avatarColor(m.id)};">${m.fullname[0].toUpperCase()}</div>
+          <div class="member-av" style="background:${avColor(m.id)};">${m.fullname[0].toUpperCase()}</div>
           <div class="member-info">
-            <div class="member-name">${esc(m.fullname)}</div>
-            <div class="member-email">${esc(m.email)}</div>
+            <div class="member-name">${e(m.fullname)}</div>
+            <div class="member-email">${e(m.email)}</div>
           </div>
           <div class="member-date">Joined ${formatDate(m.joined_at)}</div>
         </div>`).join('');
     }
 
-    async function regenCode() {
-      if (!confirm('Generate a new class code? The old code will stop working.')) return;
-      const r = await api(`/api/classes/${viewingClassId}/regenerate-code`,'POST');
-      if (!r?.ok) return alert(r.data.error||'Failed.');
-      viewingClassCode = r.data.class_code;
-      document.getElementById('members-code-display').textContent = viewingClassCode;
-      await loadClasses(); // refresh the cards too
-    }
-
     function copyCode() {
-      navigator.clipboard.writeText(viewingClassCode).then(() => {
-        const btn = document.getElementById('copy-code-btn');
+      navigator.clipboard.writeText(viewClassCode).then(() => {
+        const btn = document.getElementById('copy-btn');
         btn.textContent = '✅ Copied!';
         setTimeout(() => btn.textContent = '📋 Copy Code', 1800);
       });
     }
 
-    // Inline copy on the class card badge
-    function copyCodeDirect(code, el) {
+    function copyInline(code, el) {
       navigator.clipboard.writeText(code).then(() => {
         const orig = el.innerHTML;
         el.innerHTML = '✅ Copied!';
-        el.style.background = '#F0FDF4';
-        el.style.color       = '#16A34A';
-        setTimeout(() => { el.innerHTML = orig; el.style.background=''; el.style.color=''; }, 1600);
+        el.style.background = '#064E3B';
+        el.style.borderColor = 'rgba(52,211,153,.55)';
+        setTimeout(() => { el.innerHTML = orig; el.style.background=''; el.style.borderColor=''; }, 1600);
       });
     }
 
-    /* ══════════════════════════════════════
-       STUDENT — JOIN A CLASS
-    ══════════════════════════════════════ */
+    async function regenCode() {
+      if (!confirm('Generate a new code? The current code will stop working immediately.')) return;
+      const r = await api(`/api/classes/${viewClassId}/regenerate-code`,'POST');
+      if (!r?.ok) return alert(r.data.error || 'Failed.');
+      viewClassCode = r.data.class_code;
+      document.getElementById('banner-code').textContent = viewClassCode;
+      await loadClasses();
+    }
 
-    /*
-     * formatCodeInput(input)
-     * Auto-formats what the student types into "XXX-XXX" format.
-     * Uppercases input, strips non-alphanumeric, inserts the dash
-     * after the 3rd character automatically.
-     */
-    function formatCodeInput(input) {
-      let val = input.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
-      if (val.length > 3) val = val.slice(0,3) + '-' + val.slice(3,6);
-      input.value = val;
+    /* ═══════════════════════════════
+       STUDENT — JOIN A CLASS
+    ═══════════════════════════════ */
+
+    // Auto-format typed input to "XXX-XXX" as the student types
+    function fmtCode(input) {
+      let v = input.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+      if (v.length > 3) v = v.slice(0,3) + '-' + v.slice(3,6);
+      input.value = v;
     }
 
     async function joinClass() {
       const code = document.getElementById('class-code-input').value.trim();
       const btn  = document.getElementById('join-btn');
-      if (!code) return showMsg('Please enter a class code.','error','join-msg');
-      if (code.length < 7) return showMsg('Class codes are 7 characters (e.g. ABC-123).','error','join-msg');
+      if (!code)      return showMsg('Please enter a class code.','error','join-msg');
+      if (code.length < 7) return showMsg('Class codes are 7 characters — e.g. ABC-123.','error','join-msg');
 
       btn.textContent = 'Joining…'; btn.disabled = true;
       try {
         const r = await api('/api/classes/join','POST',{ code });
         if (!r?.ok) {
-          showMsg(r.data.error||'Failed to join.','error','join-msg');
+          showMsg(r.data.error || 'Failed to join.','error','join-msg');
         } else {
           showMsg(r.data.message,'success','join-msg');
           document.getElementById('class-code-input').value = '';
-          await loadEnrolledClasses();
-          await loadStats();
+          await loadEnrolledClasses(); await loadStats();
         }
-      } finally { btn.textContent='Join Class'; btn.disabled=false; }
+      } finally { btn.textContent = 'Join Class'; btn.disabled = false; }
     }
 
-    /*
-     * loadEnrolledClasses()
-     * Fetches the classes a student has joined and renders them.
-     * Called on page load AND after a successful join.
-     */
     async function loadEnrolledClasses() {
       const r = await api('/api/classes');
       if (!r?.ok) return;
       renderEnrolledClasses(r.data);
-      // Also refresh the Classes section
-      renderStudentClasses(r.data);
+      renderStudentClassSection(r.data);
     }
 
-    function renderEnrolledClasses(list) {
-      const grid = document.getElementById('enrolled-grid');
-      if (!list.length) {
-        grid.innerHTML = '<p style="color:#94A3B8;">You haven\'t joined any classes yet.</p>';
-        return;
-      }
-      grid.innerHTML = list.map(c => buildStudentClassCard(c)).join('');
-    }
-
-    function renderStudentClasses(list) {
-      const grid = document.getElementById('classes-grid');
-      if (!list.length) {
-        grid.innerHTML = `
-          <div class="empty-classes">
-            <div style="font-size:2.5rem;margin-bottom:12px;">🔑</div>
-            <div style="font-weight:700;margin-bottom:6px;">No classes joined yet</div>
-            <div style="color:#94A3B8;font-size:.875rem;">Go to <strong>Join a Class</strong> and enter a code.</div>
-          </div>`;
-        return;
-      }
-      grid.innerHTML = list.map(c => buildStudentClassCard(c)).join('');
-    }
-
-    function buildStudentClassCard(c) {
+    function studentClassCard(c) {
       return `
         <div class="class-card">
           <div class="class-card__icon">📚</div>
           <div class="class-card__body">
-            <div class="class-card__title">${esc(c.title)}</div>
-            ${c.description ? `<div class="class-card__desc">${esc(c.description)}</div>` : ''}
-            ${c.schedule    ? `<div class="class-card__sched">🕐 ${esc(c.schedule)}</div>` : ''}
+            <div class="class-card__title">${e(c.title)}</div>
+            ${c.description ? `<div class="class-card__desc">${e(c.description)}</div>` : ''}
+            ${c.schedule    ? `<div class="class-card__sched">🕐 ${e(c.schedule)}</div>` : ''}
             <div class="code-row">
-              <span class="teacher-pill">🎓 ${esc(c.teacher_name||'Teacher')}</span>
+              <span class="teacher-pill">🎓 ${e(c.teacher_name||'Teacher')}</span>
               <span class="member-pill">👥 ${c.member_count} student${c.member_count!==1?'s':''}</span>
             </div>
           </div>
           <div class="class-card__actions">
             <button class="act-btn act-btn--del"
-              onclick="leaveClass(${c.id},'${esc(c.title)}')">Leave</button>
+              onclick="leaveClass(${c.id},'${e(c.title)}')">Leave</button>
           </div>
         </div>`;
+    }
+
+    function renderEnrolledClasses(list) {
+      const grid = document.getElementById('enrolled-grid');
+      grid.innerHTML = list.length
+        ? list.map(c => studentClassCard(c)).join('')
+        : '<p style="color:#94A3B8;">You haven\'t joined any classes yet.</p>';
+    }
+
+    function renderStudentClassSection(list) {
+      const grid = document.getElementById('classes-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-classes">
+          <div style="font-size:2.5rem;margin-bottom:12px;">🔑</div>
+          <div style="font-weight:700;margin-bottom:6px;">No classes joined yet</div>
+          <div style="font-size:.875rem;">Go to <strong>Join a Class</strong> and enter the code from your teacher.</div>
+        </div>`;
+        return;
+      }
+      grid.innerHTML = list.map(c => studentClassCard(c)).join('');
     }
 
     async function leaveClass(id, title) {
@@ -892,9 +824,9 @@
       if (r?.ok) { await loadEnrolledClasses(); await loadStats(); }
     }
 
-    /* ══════════════════════════════════════
+    /* ═══════════════════════════════
        ADMIN
-    ══════════════════════════════════════ */
+    ═══════════════════════════════ */
     async function loadAdminStats() {
       const r = await api('/api/admin/stats');
       if (!r?.ok) return;
@@ -915,19 +847,19 @@
 
     function renderUsers(list) {
       const tbody = document.getElementById('users-tbody');
-      if (!list.length){ tbody.innerHTML='<tr><td colspan="6" class="empty-row">No users.</td></tr>'; return; }
-      tbody.innerHTML = list.map((u,i)=>`
+      if (!list.length) { tbody.innerHTML='<tr><td colspan="6" class="empty-row">No users.</td></tr>'; return; }
+      tbody.innerHTML = list.map((u,i) => `
         <tr>
           <td class="td-num">${i+1}</td>
-          <td class="td-name">${esc(u.fullname)}${u.id===currentUser.id?'<span class="you-badge">You</span>':''}</td>
-          <td class="td-email">${esc(u.email)}</td>
+          <td class="td-name">${e(u.fullname)}${u.id===currentUser.id?'<span class="you-badge">You</span>':''}</td>
+          <td class="td-email">${e(u.email)}</td>
           <td><span class="badge badge--role-${u.role}">${u.role}</span></td>
           <td class="td-email">${formatDate(u.created_at)}</td>
           <td class="td-actions">
             ${u.id!==currentUser.id?`
-              <button class="act-btn act-btn--edit" onclick="openRoleModal(${u.id},'${esc(u.fullname)}','${u.role}')">Role</button>
-              <button class="act-btn act-btn--warn" onclick="openPwdModal(${u.id},'${esc(u.fullname)}')">Reset Pwd</button>
-              <button class="act-btn act-btn--del"  onclick="deleteUser(${u.id},'${esc(u.fullname)}')">Delete</button>
+              <button class="act-btn act-btn--edit" onclick="openRoleModal(${u.id},'${e(u.fullname)}','${u.role}')">Role</button>
+              <button class="act-btn act-btn--warn" onclick="openPwdModal(${u.id},'${e(u.fullname)}')">Reset Pwd</button>
+              <button class="act-btn act-btn--del"  onclick="deleteUser(${u.id},'${e(u.fullname)}')">Delete</button>
             `:'<span class="dim">–</span>'}
           </td>
         </tr>`).join('');
@@ -935,7 +867,7 @@
 
     function filterUsers() {
       const q = document.getElementById('user-search').value.toLowerCase();
-      renderUsers(allUsers.filter(u=>u.fullname.toLowerCase().includes(q)||u.email.toLowerCase().includes(q)||u.role.toLowerCase().includes(q)));
+      renderUsers(allUsers.filter(u=>[u.fullname,u.email,u.role].some(v=>v.toLowerCase().includes(q))));
     }
 
     async function loadAllRecords() {
@@ -950,64 +882,58 @@
       tbody.innerHTML = list.map((s,i)=>`
         <tr>
           <td class="td-num">${i+1}</td>
-          <td class="td-name">${esc(s.fullname)}</td>
-          <td class="td-email">${esc(s.email)}</td>
-          <td>${esc(s.grade)||'<span class="dim">–</span>'}</td>
-          <td>${esc(s.subject)||'<span class="dim">–</span>'}</td>
+          <td class="td-name">${e(s.fullname)}</td>
+          <td class="td-email">${e(s.email)}</td>
+          <td>${e(s.grade)||'<span class="dim">–</span>'}</td>
+          <td>${e(s.subject)||'<span class="dim">–</span>'}</td>
           <td><span class="badge badge--${s.status}">${s.status}</span></td>
-          <td class="td-email">${esc(s.teacher_name)}</td>
-          <td><button class="act-btn act-btn--del" onclick="adminDeleteRecord(${s.id},'${esc(s.fullname)}')">Delete</button></td>
+          <td class="td-email">${e(s.teacher_name)}</td>
+          <td><button class="act-btn act-btn--del" onclick="adminDelRecord(${s.id},'${e(s.fullname)}')">Delete</button></td>
         </tr>`).join('');
     }
 
     function filterRecords() {
       const q = document.getElementById('record-search').value.toLowerCase();
-      renderRecords(allRecords.filter(s=>s.fullname.toLowerCase().includes(q)||s.email.toLowerCase().includes(q)||(s.teacher_name||'').toLowerCase().includes(q)||(s.subject||'').toLowerCase().includes(q)));
+      renderRecords(allRecords.filter(s=>[s.fullname,s.email,s.teacher_name||'',s.subject||''].some(v=>v.toLowerCase().includes(q))));
     }
 
-    function openRoleModal(userId,name,currentRole) {
-      editingUserId=userId;
+    function openRoleModal(uid,name,cur) {
+      editingUserId=uid;
       document.getElementById('role-target-name').textContent=name;
-      document.getElementById('new-role').value=currentRole;
+      document.getElementById('new-role').value=cur;
       hideMsg('role-msg');
       document.getElementById('role-modal').classList.remove('hidden');
     }
-
     async function saveRole() {
       const role=document.getElementById('new-role').value;
       const r=await api(`/api/admin/users/${editingUserId}/role`,'PUT',{role});
       if(!r?.ok){showMsg(r.data.error||'Failed.','error','role-msg');return;}
       closeModal('role-modal'); await loadUsers(); await loadAdminStats();
     }
-
-    function openPwdModal(userId,name) {
-      editingUserId=userId;
+    function openPwdModal(uid,name) {
+      editingUserId=uid;
       document.getElementById('pwd-target-name').textContent=name;
       document.getElementById('new-pwd').value='';
       hideMsg('pwd-msg');
       document.getElementById('pwd-modal').classList.remove('hidden');
     }
-
     async function saveResetPwd() {
-      const newPassword=document.getElementById('new-pwd').value;
-      const r=await api(`/api/admin/users/${editingUserId}/reset-password`,'PUT',{newPassword});
+      const np=document.getElementById('new-pwd').value;
+      const r=await api(`/api/admin/users/${editingUserId}/reset-password`,'PUT',{newPassword:np});
       if(!r?.ok){showMsg(r.data.error||'Failed.','error','pwd-msg');return;}
       showMsg('Password reset successfully.','success','pwd-msg');
       setTimeout(()=>closeModal('pwd-modal'),1200);
     }
-
     async function deleteUser(id,name) {
-      if(!confirm(`Delete "${name}" and all their data?`))return;
+      if(!confirm(`Delete "${name}" and all their data? This cannot be undone.`))return;
       const r=await api(`/api/admin/users/${id}`,'DELETE');
       if(r?.ok){await loadUsers();await loadAdminStats();}
     }
-
-    async function adminDeleteRecord(id,name) {
+    async function adminDelRecord(id,name) {
       if(!confirm(`Delete record for "${name}"?`))return;
       const r=await api(`/api/admin/students/${id}`,'DELETE');
       if(r?.ok){await loadAllRecords();await loadAdminStats();}
     }
-
     function switchTab(tab) {
       document.getElementById('tab-users').classList.toggle('hidden',   tab!=='users');
       document.getElementById('tab-records').classList.toggle('hidden', tab!=='records');
@@ -1015,33 +941,32 @@
       document.getElementById('tab-records-btn').classList.toggle('active', tab==='records');
     }
 
-    /* ─── Utilities ──────────────────────── */
-    function closeModal(id){ document.getElementById(id).classList.add('hidden'); }
-
-    function esc(s) {
-      if(!s)return'';
-      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-
+    /* ───────── utilities ───────── */
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
     function logout() {
       localStorage.removeItem('klaseko_token');
       localStorage.removeItem('klaseko_user');
-      window.location.href='index.html';
+      window.location.href = 'index.html';
+    }
+    // e() — HTML-escape user data before inserting into innerHTML (XSS prevention)
+    function e(s) {
+      if (!s) return '';
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    // Deterministic avatar colour by user id
+    function avColor(id) {
+      return ['#1A56DB','#05C47D','#F59E0B','#8B5CF6','#EF4444','#06B6D4','#EC4899'][id%7];
     }
 
-    // Deterministic avatar color based on user id
-    function avatarColor(id) {
-      const colors=['#1A56DB','#05C47D','#F59E0B','#8B5CF6','#EF4444','#06B6D4','#EC4899'];
-      return colors[id % colors.length];
-    }
-
-    document.querySelectorAll('.modal-overlay').forEach(o=>{
-      o.addEventListener('click',e=>{ if(e.target===o)o.classList.add('hidden'); });
+    // Close modal on backdrop click
+    document.querySelectorAll('.modal-overlay').forEach(o => {
+      o.addEventListener('click', ev => { if (ev.target===o) o.classList.add('hidden'); });
     });
-    document.addEventListener('click',e=>{
+    // Close sidebar on outside tap (mobile)
+    document.addEventListener('click', ev => {
       const sb=document.getElementById('sidebar');
       const tg=document.querySelector('.menu-toggle');
-      if(sb.classList.contains('sidebar--open')&&!sb.contains(e.target)&&!tg.contains(e.target))
+      if (sb.classList.contains('sidebar--open')&&!sb.contains(ev.target)&&!tg.contains(ev.target))
         sb.classList.remove('sidebar--open');
     });
   </script>

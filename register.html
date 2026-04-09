@@ -26,50 +26,28 @@
 
       <div id="msg-box" class="msg-box hidden"></div>
 
-      <!-- Full Name -->
       <div class="form-group">
         <label class="form-label" for="fullname">Full Name</label>
-        <input
-          class="form-input"
-          type="text"
-          id="fullname"
-          placeholder="e.g. Juan dela Cruz"
-          autocomplete="name"
-        >
+        <input class="form-input" type="text" id="fullname"
+          placeholder="e.g. Juan dela Cruz" autocomplete="name">
       </div>
 
-      <!-- Email -->
       <div class="form-group">
         <label class="form-label" for="email">Email Address</label>
-        <input
-          class="form-input"
-          type="email"
-          id="email"
-          placeholder="you@example.com"
-          autocomplete="email"
-        >
+        <input class="form-input" type="email" id="email"
+          placeholder="you@example.com" autocomplete="email">
       </div>
 
-      <!-- Password -->
       <div class="form-group">
         <label class="form-label" for="password">Password</label>
         <div class="input-wrap">
-          <input
-            class="form-input"
-            type="password"
-            id="password"
-            placeholder="Minimum 6 characters"
-            autocomplete="new-password"
-          >
-          <button
-            class="toggle-pwd"
-            type="button"
-            onclick="togglePassword('password', this)"
-          >👁</button>
+          <input class="form-input" type="password" id="password"
+            placeholder="Minimum 6 characters" autocomplete="new-password">
+          <button class="toggle-pwd" type="button"
+            onclick="togglePassword('password',this)">👁</button>
         </div>
       </div>
 
-      <!-- Role -->
       <div class="form-group">
         <label class="form-label" for="role">I am a…</label>
         <select class="form-input form-select" id="role">
@@ -88,8 +66,8 @@
         Already have an account?
         <a class="auth-link" href="index.html">Sign in here</a>
       </p>
-      <p class="auth-footer" style="margin-top:8px;">
-        <a class="auth-link" href="landing.html" style="font-weight:400;color:#94A3B8;">← Back to Home</a>
+      <p class="auth-footer" style="margin-top:6px;">
+        <a href="landing.html" style="color:#94A3B8;font-size:.82rem;">← Back to Home</a>
       </p>
     </div>
 
@@ -97,15 +75,6 @@
 
   <script src="script.js"></script>
   <script>
-    /*
-     * register()
-     * ----------
-     * 1. Collects all form values
-     * 2. Validates client-side (empty fields, short password)
-     * 3. POSTs to /api/auth/register
-     * 4. On success → redirects to login page
-     * 5. On failure → shows the server error (e.g. duplicate email)
-     */
     async function register() {
       const fullname = document.getElementById('fullname').value.trim();
       const email    = document.getElementById('email').value.trim();
@@ -113,23 +82,19 @@
       const role     = document.getElementById('role').value;
       const btn      = document.getElementById('reg-btn');
 
-      // All fields required
-      if (!fullname || !email || !password || !role) {
+      if (!fullname || !email || !password || !role)
         return showMsg('Please fill in all fields.', 'error');
-      }
-      // Minimum password length
-      if (password.length < 6) {
+      if (password.length < 6)
         return showMsg('Password must be at least 6 characters.', 'error');
-      }
 
       btn.textContent = 'Creating account…';
       btn.disabled    = true;
 
       try {
         const res  = await fetch('/api/auth/register', {
-          method:  'POST',
+          method : 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body:    JSON.stringify({ fullname, email, password, role })
+          body   : JSON.stringify({ fullname, email, password, role })
         });
         const data = await res.json();
 
@@ -139,7 +104,7 @@
           showMsg('Account created! Redirecting to login…', 'success');
           setTimeout(() => { window.location.href = 'index.html'; }, 1200);
         }
-      } catch (err) {
+      } catch {
         showMsg('Cannot connect to server. Make sure "node server.js" is running.', 'error');
       } finally {
         btn.textContent = 'Create Account';
@@ -147,9 +112,7 @@
       }
     }
 
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Enter') register();
-    });
+    document.addEventListener('keydown', e => { if (e.key === 'Enter') register(); });
   </script>
 
 </body>
