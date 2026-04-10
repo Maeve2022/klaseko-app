@@ -1,109 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>Klaseko – Sign In</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="auth-page">
-
   <div class="bg-blob bg-blob--1"></div>
   <div class="bg-blob bg-blob--2"></div>
-
   <div class="auth-wrap">
-
     <div class="auth-brand">
       <div class="brand-icon">K</div>
       <span class="brand-name">Klaseko</span>
     </div>
-
     <div class="auth-card">
       <h1 class="auth-title">Welcome back</h1>
       <p class="auth-subtitle">Sign in to your account to continue</p>
-
       <div id="msg-box" class="msg-box hidden"></div>
-
       <div class="form-group">
         <label class="form-label" for="email">Email Address</label>
-        <input class="form-input" type="email" id="email"
-          placeholder="you@example.com" autocomplete="email">
+        <input class="form-input" type="email" id="email" placeholder="you@example.com" autocomplete="email">
       </div>
-
       <div class="form-group">
         <label class="form-label" for="password">Password</label>
         <div class="input-wrap">
-          <input class="form-input" type="password" id="password"
-            placeholder="Enter your password" autocomplete="current-password">
-          <button class="toggle-pwd" type="button"
-            onclick="togglePassword('password',this)">👁</button>
+          <input class="form-input" type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+          <button class="toggle-pwd" type="button" onclick="togglePassword('password',this)">👁</button>
         </div>
       </div>
-
-      <button class="btn btn--primary btn--full" id="login-btn" onclick="login()">
-        Sign In
-      </button>
-
-      <p class="auth-footer">
-        Don't have an account?
-        <a class="auth-link" href="register.html">Create one here</a>
-      </p>
-      <p class="auth-footer" style="margin-top:6px;">
-        <a href="landing.html" style="color:#94A3B8;font-size:.82rem;">← Back to Home</a>
-      </p>
+      <button class="btn btn--primary btn--full" id="login-btn" onclick="login()">Sign In</button>
+      <p class="auth-footer">Don't have an account? <a class="auth-link" href="register.html">Create one here</a></p>
+      <p class="auth-footer" style="margin-top:6px;"><a href="landing.html" style="color:#94A3B8;font-size:.82rem;">← Back to Home</a></p>
     </div>
-
   </div>
-
   <script src="script.js"></script>
   <script>
-    /*
-     * login()
-     * -------
-     * 1. Read email + password from the form
-     * 2. POST to /api/auth/login
-     * 3. Save the returned JWT token + user object to localStorage
-     * 4. Redirect to dashboard.html
-     */
     async function login() {
-      const email    = document.getElementById('email').value.trim();
+      const email = document.getElementById('email').value.trim();
       const password = document.getElementById('password').value;
-      const btn      = document.getElementById('login-btn');
-
-      if (!email || !password)
-        return showMsg('Please fill in all fields.', 'error');
-
-      btn.textContent = 'Signing in…';
-      btn.disabled    = true;
-
+      const btn = document.getElementById('login-btn');
+      if (!email || !password) return showMsg('Please fill in all fields.','error');
+      btn.textContent = 'Signing in…'; btn.disabled = true;
       try {
-        const res  = await fetch('/api/auth/login', {
-          method : 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body   : JSON.stringify({ email, password })
-        });
+        const res = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email,password}) });
         const data = await res.json();
-
-        if (!res.ok) {
-          showMsg(data.error || 'Login failed.', 'error');
-        } else {
+        if (!res.ok) { showMsg(data.error||'Login failed.','error'); }
+        else {
           localStorage.setItem('klaseko_token', data.token);
           localStorage.setItem('klaseko_user',  JSON.stringify(data.user));
-          showMsg('Login successful! Redirecting…', 'success');
+          showMsg('Login successful! Redirecting…','success');
           setTimeout(() => { window.location.href = 'dashboard.html'; }, 700);
         }
-      } catch {
-        showMsg('Cannot connect to server. Make sure "node server.js" is running.', 'error');
-      } finally {
-        btn.textContent = 'Sign In';
-        btn.disabled    = false;
-      }
+      } catch { showMsg('Cannot connect to server.','error'); }
+      finally { btn.textContent='Sign In'; btn.disabled=false; }
     }
-
-    document.addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+    document.addEventListener('keydown', e => { if (e.key==='Enter') login(); });
   </script>
-
 </body>
 </html>

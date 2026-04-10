@@ -10,65 +10,61 @@
     :root {
       --navy:#05112A; --navy2:#081d42; --blue:#1A56DB; --blue-lt:#EBF2FF;
       --green:#05C47D; --green-dk:#038C57; --amber:#F59E0B;
+      --purple:#7C3AED; --cyan:#0891B2;
       --white:#FFFFFF; --off:#F4F7FF; --muted:#6B7FA3; --border:#E3EAF8; --text:#0D1B3E;
-      --display:'Syne',sans-serif; --body:'DM Sans',sans-serif;
-      --r:14px; --r-lg:22px; --sh:0 4px 24px rgba(5,17,42,.10); --sh-lg:0 16px 56px rgba(5,17,42,.16);
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
     html{scroll-behavior:smooth;}
-    body{font-family:var(--body);color:var(--text);background:var(--white);-webkit-font-smoothing:antialiased;}
+    body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);-webkit-font-smoothing:antialiased;}
     a{text-decoration:none;color:inherit;}
-
     .container{max-width:1160px;margin:0 auto;padding:0 24px;}
-    .chip{display:inline-flex;align-items:center;gap:6px;background:var(--blue-lt);color:var(--blue);font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:999px;margin-bottom:18px;}
-    .chip--g{background:#E6FBF4;color:var(--green-dk);}
-    .chip--a{background:#FFF8E6;color:#B45309;}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--display);font-size:.9rem;font-weight:700;padding:13px 28px;border-radius:var(--r);border:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap;}
+
+    /* ── Buttons ── */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;padding:13px 28px;border-radius:14px;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap;}
     .btn:hover{transform:translateY(-2px);}
-    .btn--blue{background:var(--blue);color:#fff;box-shadow:0 4px 16px rgba(26,86,219,.35);}
-    .btn--blue:hover{background:#1447B8;}
     .btn--green{background:var(--green);color:#fff;box-shadow:0 4px 16px rgba(5,196,125,.35);}
     .btn--green:hover{background:var(--green-dk);}
     .btn--ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.3);}
     .btn--ghost:hover{background:rgba(255,255,255,.2);}
 
-    /* NAV */
-    .navbar{position:fixed;top:0;left:0;right:0;z-index:900;padding:0 24px;background:rgba(5,17,42,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07);transition:box-shadow .3s;}
+    /* ── Navbar ── */
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(5,17,42,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07);transition:box-shadow .3s;}
     .navbar.sc{box-shadow:0 4px 32px rgba(0,0,0,.4);}
-    .nav-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;height:68px;}
+    .nav-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;height:68px;padding:0 24px;}
     .nav-brand{display:flex;align-items:center;gap:10px;margin-right:auto;}
-    .nav-logo{width:38px;height:38px;background:var(--green);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:1.1rem;font-weight:800;color:#fff;}
-    .nav-name{font-family:var(--display);font-size:1.25rem;font-weight:800;color:#fff;letter-spacing:-.02em;}
-    .nav-links{display:flex;align-items:center;gap:2px;list-style:none;margin:0 32px;}
-    .nav-links a{padding:8px 14px;border-radius:8px;font-size:.875rem;font-weight:500;color:rgba(255,255,255,.72);transition:color .2s,background .2s;}
+    .nav-logo{width:38px;height:38px;background:var(--green);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;}
+    .nav-name{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;color:#fff;letter-spacing:-.02em;}
+    .nav-links{display:flex;align-items:center;gap:2px;list-style:none;margin:0 28px;}
+    .nav-links a{padding:8px 13px;border-radius:8px;font-size:.875rem;font-weight:500;color:rgba(255,255,255,.72);transition:color .2s,background .2s;}
     .nav-links a:hover{color:#fff;background:rgba(255,255,255,.08);}
     .nav-ctas{display:flex;align-items:center;gap:10px;}
-    .nav-si{font-family:var(--display);font-size:.85rem;font-weight:700;color:rgba(255,255,255,.85);padding:9px 18px;border-radius:var(--r);border:1.5px solid rgba(255,255,255,.2);transition:background .2s;}
+    .nav-si{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;color:rgba(255,255,255,.85);padding:9px 18px;border-radius:14px;border:1.5px solid rgba(255,255,255,.2);transition:background .2s;}
     .nav-si:hover{background:rgba(255,255,255,.1);color:#fff;}
     .ham{display:none;background:none;border:none;cursor:pointer;padding:8px;}
     .ham span{display:block;width:22px;height:2px;background:#fff;margin:5px 0;border-radius:2px;}
-    .mob-menu{display:none;flex-direction:column;gap:4px;position:fixed;top:68px;left:0;right:0;background:rgba(5,17,42,.98);padding:16px 24px 24px;border-bottom:1px solid rgba(255,255,255,.08);z-index:899;}
-    .mob-menu.open{display:flex;}
-    .mob-menu a{padding:11px 14px;border-radius:8px;font-size:.95rem;font-weight:500;color:rgba(255,255,255,.8);transition:background .2s;}
-    .mob-menu a:hover{background:rgba(255,255,255,.07);color:#fff;}
+    .mob{display:none;flex-direction:column;gap:4px;position:fixed;top:68px;left:0;right:0;background:rgba(5,17,42,.98);padding:16px 24px 24px;border-bottom:1px solid rgba(255,255,255,.08);z-index:899;}
+    .mob.open{display:flex;}
+    .mob a{padding:11px 14px;border-radius:8px;font-size:.95rem;font-weight:500;color:rgba(255,255,255,.8);}
+    .mob a:hover{background:rgba(255,255,255,.07);color:#fff;}
     .mob-div{height:1px;background:rgba(255,255,255,.08);margin:8px 0;}
 
-    /* HERO */
+    /* ── Hero ── */
     .hero{min-height:100vh;background:var(--navy);position:relative;overflow:hidden;display:flex;align-items:center;padding:120px 0 80px;}
     .hbg{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
     .geo{position:absolute;border-radius:50%;opacity:.07;}
     .g1{width:700px;height:700px;background:radial-gradient(circle,var(--blue),transparent 70%);top:-200px;right:-100px;animation:fA 12s ease-in-out infinite;}
     .g2{width:500px;height:500px;background:radial-gradient(circle,var(--green),transparent 70%);bottom:-150px;left:-100px;animation:fB 15s ease-in-out infinite;}
     .g3{width:300px;height:300px;background:radial-gradient(circle,var(--amber),transparent 70%);top:40%;left:42%;opacity:.05;animation:fA 20s ease-in-out infinite reverse;}
-    .hgrid{position:absolute;inset:0;opacity:.55;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:40px 40px;}
+    .hgrid{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:40px 40px;}
     @keyframes fA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.05)}}
     @keyframes fB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-20px,20px) scale(1.03)}}
+
     .h-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;width:100%;max-width:1160px;margin:0 auto;padding:0 24px;}
-    .h-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(5,196,125,.15);border:1px solid rgba(5,196,125,.3);color:var(--green);font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:24px;}
+    .h-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(5,196,125,.15);border:1px solid rgba(5,196,125,.3);color:var(--green);font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:24px;}
     .h-tag::before{content:'●';font-size:.5rem;animation:bl 2s infinite;}
     @keyframes bl{0%,100%{opacity:1}50%{opacity:.3}}
-    .h-title{font-family:var(--display);font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:800;line-height:1.08;letter-spacing:-.04em;color:#fff;margin-bottom:22px;}
-    .h-title .ac{color:var(--green);}
+    .h-title{font-family:'Syne',sans-serif;font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:800;line-height:1.08;letter-spacing:-.04em;color:#fff;margin-bottom:22px;}
+    .h-title .ag{color:var(--green);}
     .h-title .ab{color:#60A5FA;}
     .h-sub{font-size:1.05rem;line-height:1.75;color:rgba(255,255,255,.62);max-width:480px;margin-bottom:36px;}
     .h-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px;}
@@ -76,460 +72,572 @@
     .t-avs{display:flex;}
     .t-av{width:32px;height:32px;border-radius:50%;border:2px solid var(--navy);display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:700;color:#fff;margin-left:-8px;}
     .t-av:first-child{margin-left:0;}
-    .h-vis{position:relative;display:flex;flex-direction:column;gap:14px;}
-    .dc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:20px 24px;backdrop-filter:blur(8px);animation:si .6s ease both;}
+
+    /* Hero right - feature previews */
+    .h-vis{display:flex;flex-direction:column;gap:12px;}
+    .dc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px 22px;backdrop-filter:blur(8px);animation:si .6s ease both;}
     .dc:nth-child(1){animation-delay:.1s;}
     .dc:nth-child(2){animation-delay:.25s;}
     .dc:nth-child(3){animation-delay:.4s;}
     @keyframes si{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
-    .dc-hd{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
-    .dc-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+    .dc-hd{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+    .dc-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
     .ic-g{background:rgba(5,196,125,.2);}
     .ic-b{background:rgba(26,86,219,.25);}
-    .ic-a{background:rgba(245,158,11,.2);}
-    .dc-t{font-family:var(--display);font-size:.9rem;font-weight:700;color:#fff;}
-    .dc-s{font-size:.77rem;color:rgba(255,255,255,.5);margin-top:2px;}
-    .ms{display:flex;gap:16px;}
-    .mv{font-family:var(--display);font-size:1.4rem;font-weight:800;color:#fff;}
-    .ml{font-size:.72rem;color:rgba(255,255,255,.45);margin-top:2px;}
-    .pr{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
-    .pr:last-child{margin-bottom:0;}
-    .pl{font-size:.78rem;color:rgba(255,255,255,.6);width:80px;flex-shrink:0;}
-    .pt{flex:1;height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;}
-    .pf{height:100%;border-radius:3px;}
-    .pp{font-size:.72rem;color:rgba(255,255,255,.5);width:32px;text-align:right;}
+    .ic-p{background:rgba(124,58,237,.2);}
+    .ic-c{background:rgba(8,145,178,.2);}
+    .dc-t{font-family:'Syne',sans-serif;font-size:.875rem;font-weight:700;color:#fff;}
+    .dc-s{font-size:.75rem;color:rgba(255,255,255,.5);margin-top:2px;}
+    .tag-row{display:flex;gap:6px;flex-wrap:wrap;}
+    .tag{font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;}
+    .tag-g{background:rgba(5,196,125,.15);color:var(--green);}
+    .tag-b{background:rgba(26,86,219,.2);color:#60A5FA;}
+    .tag-p{background:rgba(124,58,237,.15);color:#A78BFA;}
+    .tag-c{background:rgba(8,145,178,.15);color:#22D3EE;}
+    .tag-a{background:rgba(245,158,11,.15);color:var(--amber);}
 
-    /* STATS BAR */
-    .sbar{background:var(--navy2);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:32px 0;}
-    .sbar-in{display:grid;grid-template-columns:repeat(4,1fr);max-width:1160px;margin:0 auto;padding:0 24px;}
-    .si{text-align:center;padding:0 20px;border-right:1px solid rgba(255,255,255,.07);}
+    /* ── Stats bar ── */
+    .sbar{background:var(--navy2);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:28px 0;}
+    .sbar-in{display:grid;grid-template-columns:repeat(5,1fr);max-width:1160px;margin:0 auto;padding:0 24px;}
+    .si{text-align:center;padding:0 16px;border-right:1px solid rgba(255,255,255,.07);}
     .si:last-child{border-right:none;}
-    .sn{font-family:var(--display);font-size:2.4rem;font-weight:800;color:#fff;letter-spacing:-.04em;line-height:1;}
+    .sn{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#fff;letter-spacing:-.04em;line-height:1;}
     .sn span{color:var(--green);}
-    .sd{font-size:.82rem;color:rgba(255,255,255,.45);margin-top:6px;}
+    .sd{font-size:.78rem;color:rgba(255,255,255,.45);margin-top:5px;}
 
-    /* SECTIONS */
-    .sec{padding:96px 0;}
+    /* ── Sections ── */
+    .sec{padding:88px 0;}
     .sec--alt{background:var(--off);}
     .sec--dk{background:var(--navy);color:#fff;}
-    .sh{text-align:center;max-width:620px;margin:0 auto 64px;}
-    .st{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-bottom:16px;}
+    .sh{text-align:center;max-width:640px;margin:0 auto 56px;}
+    .chip{display:inline-flex;align-items:center;gap:6px;background:var(--blue-lt);color:var(--blue);font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:999px;margin-bottom:16px;}
+    .chip--g{background:#E6FBF4;color:var(--green-dk);}
+    .chip--p{background:#F5F3FF;color:var(--purple);}
+    .chip--a{background:#FFF8E6;color:#B45309;}
+    .st{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-bottom:16px;}
     .ss{font-size:1rem;line-height:1.75;color:var(--muted);}
     .sec--dk .ss{color:rgba(255,255,255,.55);}
 
-    /* WHY ENROLL */
-    .why-g{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
-    .why-card{background:var(--navy);border-radius:22px;padding:36px;position:relative;overflow:hidden;}
-    .why-deco{position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(5,196,125,.3),transparent 70%);pointer-events:none;}
-    .wsc{display:flex;gap:16px;margin-bottom:20px;}
-    .ws{flex:1;background:rgba(255,255,255,.05);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,.08);}
-    .wn{font-family:var(--display);font-size:1.8rem;font-weight:800;}
-    .wl{font-size:.75rem;color:rgba(255,255,255,.5);margin-top:4px;}
-    .wg{color:var(--green);}
-    .wb{color:#60A5FA;}
-    .rost{background:rgba(255,255,255,.04);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,.08);}
-    .rh{font-family:var(--display);font-size:.78rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;}
-    .rr{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
-    .rr:last-child{margin-bottom:0;}
-    .rav{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;color:#fff;font-size:.85rem;flex-shrink:0;}
-    .rn{color:#fff;font-size:.85rem;font-weight:600;}
-    .ri{color:rgba(255,255,255,.4);font-size:.75rem;}
-    .rp{margin-left:auto;background:rgba(5,196,125,.15);color:var(--green);font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:999px;}
-    .bl{list-style:none;display:flex;flex-direction:column;gap:16px;}
-    .bi{display:flex;align-items:flex-start;gap:14px;}
-    .bico{width:40px;height:40px;border-radius:10px;background:var(--blue-lt);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;margin-top:2px;}
-    .bt{font-family:var(--display);font-size:.95rem;font-weight:700;margin-bottom:4px;}
-    .bd{font-size:.875rem;line-height:1.65;color:var(--muted);}
+    /* ── Feature cards large ── */
+    .feat-split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-bottom:72px;}
+    .feat-split:last-child{margin-bottom:0;}
+    .feat-split--rev{direction:rtl;}
+    .feat-split--rev>*{direction:ltr;}
+    .feat-visual{background:var(--navy);border-radius:20px;padding:28px;position:relative;overflow:hidden;}
+    .feat-visual-deco{position:absolute;width:200px;height:200px;border-radius:50%;pointer-events:none;}
+    .feat-title{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:-.03em;margin-bottom:14px;}
+    .feat-desc{font-size:.95rem;line-height:1.8;color:var(--muted);margin-bottom:22px;}
+    .feat-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
+    .feat-list li{display:flex;align-items:flex-start;gap:12px;font-size:.9rem;line-height:1.6;}
+    .feat-list li::before{content:'✓';color:var(--green);font-weight:800;flex-shrink:0;margin-top:2px;}
 
-    /* PARTNER CARDS */
-    .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-    .pc{background:#fff;border:1px solid var(--border);border-radius:22px;padding:28px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden;}
-    .pc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
-    .pc:hover{transform:translateY(-4px);box-shadow:var(--sh-lg);border-color:transparent;}
-    .pc:hover::before{transform:scaleX(1);}
-    .pci{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:18px;}
-    .pct{font-family:var(--display);font-size:1rem;font-weight:700;margin-bottom:8px;}
-    .pcd{font-size:.875rem;line-height:1.7;color:var(--muted);}
+    /* ── All feature pills grid ── */
+    .pill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+    .pill-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:24px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden;}
+    .pill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+    .pill-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(5,17,42,.12);border-color:transparent;}
+    .pill-card:hover::before{transform:scaleX(1);}
+    .pill-card--blue::before{background:var(--blue);}
+    .pill-card--green::before{background:var(--green);}
+    .pill-card--purple::before{background:var(--purple);}
+    .pill-card--cyan::before{background:var(--cyan);}
+    .pill-card--amber::before{background:var(--amber);}
+    .pc-ico{font-size:1.8rem;margin-bottom:14px;}
+    .pc-t{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:8px;}
+    .pc-d{font-size:.875rem;line-height:1.7;color:var(--muted);}
 
-    /* STEPS */
-    .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;}
+    /* ── Steps ── */
+    .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;}
     .sg::before{content:'';position:absolute;top:36px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--green),var(--blue));z-index:0;}
-    .sc2{position:relative;z-index:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:28px 22px;text-align:center;}
-    .snum{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:1.1rem;font-weight:800;margin:0 auto 18px;background:var(--navy2);border:2px solid var(--green);color:var(--green);}
-    .sico{font-size:1.6rem;margin-bottom:12px;}
-    .sti{font-family:var(--display);font-size:.95rem;font-weight:700;color:#fff;margin-bottom:8px;}
-    .sde{font-size:.82rem;line-height:1.7;color:rgba(255,255,255,.5);}
+    .sc2{position:relative;z-index:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px 20px;text-align:center;}
+    .snum{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;margin:0 auto 16px;background:var(--navy2);border:2px solid var(--green);color:var(--green);}
+    .sico{font-size:1.5rem;margin-bottom:10px;}
+    .sti{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;color:#fff;margin-bottom:7px;}
+    .sde{font-size:.8rem;line-height:1.7;color:rgba(255,255,255,.5);}
 
-    /* FEATURES */
-    .fg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-    .fc{background:var(--off);border-radius:22px;padding:28px;border:1.5px solid var(--border);transition:border-color .2s,box-shadow .2s;}
-    .fc:hover{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-lt);}
-    .fi{font-size:2rem;margin-bottom:16px;}
-    .fti{font-family:var(--display);font-size:1rem;font-weight:700;margin-bottom:8px;}
-    .fde{font-size:.875rem;line-height:1.7;color:var(--muted);}
-
-    /* TESTIMONIALS */
-    .tg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-    .tc{background:#fff;border:1px solid var(--border);border-radius:22px;padding:28px;transition:transform .25s,box-shadow .25s;}
-    .tc:hover{transform:translateY(-3px);box-shadow:var(--sh);}
-    .tst{color:var(--amber);font-size:1rem;margin-bottom:14px;letter-spacing:2px;}
-    .ttx{font-size:.9rem;line-height:1.75;font-style:italic;margin-bottom:20px;}
+    /* ── Testimonials ── */
+    .tg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+    .tc{background:#fff;border:1px solid var(--border);border-radius:18px;padding:26px;transition:transform .25s,box-shadow .25s;}
+    .tc:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(5,17,42,.08);}
+    .tst{color:var(--amber);font-size:1rem;margin-bottom:12px;letter-spacing:2px;}
+    .ttx{font-size:.9rem;line-height:1.75;font-style:italic;margin-bottom:18px;}
     .tau{display:flex;align-items:center;gap:12px;}
-    .tav{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:.9rem;font-weight:800;color:#fff;flex-shrink:0;}
-    .tnm{font-family:var(--display);font-size:.875rem;font-weight:700;}
-    .trl{font-size:.78rem;color:var(--muted);margin-top:2px;}
+    .tav{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:.9rem;font-weight:800;color:#fff;flex-shrink:0;}
+    .tnm{font-family:'Syne',sans-serif;font-size:.875rem;font-weight:700;}
+    .trl{font-size:.77rem;color:var(--muted);margin-top:2px;}
 
-    /* CTA */
-    .cta{background:linear-gradient(135deg,var(--blue) 0%,#0D3EB8 50%,var(--navy) 100%);padding:88px 0;text-align:center;position:relative;overflow:hidden;}
+    /* ── CTA ── */
+    .cta{background:linear-gradient(135deg,var(--blue) 0%,#0D3EB8 50%,var(--navy) 100%);padding:80px 0;text-align:center;position:relative;overflow:hidden;}
     .cta::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:32px 32px;}
     .cta-deco{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(5,196,125,.2),transparent 70%);bottom:-160px;right:-100px;pointer-events:none;}
     .cta-in{position:relative;z-index:1;}
-    .cta-t{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:800;color:#fff;letter-spacing:-.04em;margin-bottom:16px;}
-    .cta-s{font-size:1rem;color:rgba(255,255,255,.65);max-width:480px;margin:0 auto 36px;line-height:1.7;}
+    .cta-t{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:800;color:#fff;letter-spacing:-.04em;margin-bottom:14px;}
+    .cta-s{font-size:1rem;color:rgba(255,255,255,.65);max-width:480px;margin:0 auto 32px;line-height:1.7;}
     .cta-b{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
 
-    /* FOOTER */
-    .foot{background:#030C1E;color:rgba(255,255,255,.55);padding:64px 0 0;}
-    .fg2{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.07);}
-    .fbn{font-family:var(--display);font-size:1.3rem;font-weight:800;color:#fff;margin:12px 0 10px;}
-    .ftg{font-size:.85rem;line-height:1.7;max-width:260px;}
-    .fsoc{display:flex;gap:10px;margin-top:20px;}
-    .fsb{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:rgba(255,255,255,.6);transition:background .2s,color .2s;}
+    /* ── Footer ── */
+    .foot{background:#030C1E;color:rgba(255,255,255,.55);padding:56px 0 0;}
+    .fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.07);}
+    .fbn{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;color:#fff;margin:12px 0 8px;}
+    .ftg{font-size:.84rem;line-height:1.7;max-width:260px;}
+    .fsoc{display:flex;gap:9px;margin-top:18px;}
+    .fsb{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.84rem;color:rgba(255,255,255,.6);transition:background .2s,color .2s;}
     .fsb:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
-    .fct{font-family:var(--display);font-size:.78rem;font-weight:700;color:#fff;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;}
-    .fl{list-style:none;display:flex;flex-direction:column;gap:10px;}
+    .fct{font-family:'Syne',sans-serif;font-size:.76rem;font-weight:700;color:#fff;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;}
+    .fl{list-style:none;display:flex;flex-direction:column;gap:9px;}
     .fl a{font-size:.875rem;color:rgba(255,255,255,.5);transition:color .2s;}
     .fl a:hover{color:var(--green);}
-    .fb{padding:20px 0;display:flex;align-items:center;justify-content:space-between;font-size:.8rem;}
+    .fb{padding:18px 0;display:flex;align-items:center;justify-content:space-between;font-size:.78rem;}
     .fb a{color:var(--green);}
 
-    /* REVEAL */
-    .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+    /* ── Reveal ── */
+    .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
     .rv.vis{opacity:1;transform:translateY(0);}
-    .d1{transition-delay:.1s;} .d2{transition-delay:.2s;} .d3{transition-delay:.3s;} .d4{transition-delay:.4s;}
+    .d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
 
-    /* RESPONSIVE */
+    /* ── Responsive ── */
     @media(max-width:960px){
-      .nav-links{display:none;} .ham{display:block;}
-      .h-inner{grid-template-columns:1fr;gap:40px;} .h-vis{display:none;}
-      .why-g{grid-template-columns:1fr;} .pg{grid-template-columns:1fr 1fr;}
-      .sg{grid-template-columns:1fr 1fr;} .sg::before{display:none;}
-      .fg{grid-template-columns:1fr 1fr;} .tg{grid-template-columns:1fr;}
-      .fg2{grid-template-columns:1fr 1fr;} .sbar-in{grid-template-columns:1fr 1fr;}
+      .nav-links{display:none;}.ham{display:block;}
+      .h-inner{grid-template-columns:1fr;gap:40px;}.h-vis{display:none;}
+      .feat-split{grid-template-columns:1fr;}.feat-split--rev{direction:ltr;}
+      .pill-grid{grid-template-columns:1fr 1fr;}.sg{grid-template-columns:1fr 1fr;}.sg::before{display:none;}
+      .tg{grid-template-columns:1fr;}.fg{grid-template-columns:1fr 1fr;}.sbar-in{grid-template-columns:1fr 1fr 1fr;}
     }
     @media(max-width:600px){
-      .pg,.fg,.sg,.fg2{grid-template-columns:1fr;}
-      .h-ctas{flex-direction:column;} .cta-b{flex-direction:column;align-items:center;}
+      .pill-grid,.sg,.fg{grid-template-columns:1fr;}
+      .h-ctas,.cta-b{flex-direction:column;align-items:center;}
       .fb{flex-direction:column;gap:8px;text-align:center;}
+      .sbar-in{grid-template-columns:1fr 1fr;}
     }
+
+    /* ── Chat preview widget in hero ── */
+    .chat-preview{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;}
+    .cp-header{background:rgba(255,255,255,.07);padding:10px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.08);}
+    .cp-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:bl 2s infinite;}
+    .cp-title{font-size:.78rem;font-weight:700;color:#fff;}
+    .cp-msgs{padding:10px 12px;display:flex;flex-direction:column;gap:7px;}
+    .cp-msg{max-width:80%;padding:7px 11px;border-radius:10px;font-size:.77rem;line-height:1.5;}
+    .cp-msg--t{background:rgba(26,86,219,.3);color:#93C5FD;align-self:flex-start;border-bottom-left-radius:3px;}
+    .cp-msg--s{background:rgba(5,196,125,.2);color:#6EE7B7;align-self:flex-end;border-bottom-right-radius:3px;}
+    .cp-meta{font-size:.65rem;color:rgba(255,255,255,.35);margin-bottom:3px;}
+    .cp-input-row{padding:8px 12px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:7px;}
+    .cp-input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;color:rgba(255,255,255,.6);font-size:.75rem;}
+    .cp-send{background:var(--green);color:#fff;border:none;border-radius:7px;padding:6px 12px;font-size:.75rem;font-weight:700;cursor:pointer;}
+
+    /* ── Quiz preview ── */
+    .quiz-preview{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;}
+    .qp-title{font-size:.8rem;font-weight:700;color:#fff;margin-bottom:10px;}
+    .qp-q{font-size:.77rem;color:rgba(255,255,255,.7);margin-bottom:8px;}
+    .qp-opts{display:flex;flex-direction:column;gap:5px;}
+    .qp-opt{padding:5px 10px;border-radius:7px;font-size:.75rem;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6);}
+    .qp-opt--correct{border-color:rgba(5,196,125,.4);background:rgba(5,196,125,.12);color:var(--green);}
+    .qp-score{margin-top:10px;font-size:.78rem;color:var(--green);font-weight:700;text-align:right;}
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav class="navbar" id="nb">
-    <div class="nav-in">
-      <a href="landing.html" class="nav-brand">
-        <div class="nav-logo">K</div>
-        <span class="nav-name">Klaseko</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#how">How It Works</a></li>
-        <li><a href="#schools">For Schools</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <div class="nav-ctas">
-        <a href="index.html" class="nav-si">Student Sign In</a>
-        <a href="register.html" class="btn btn--green" style="padding:9px 18px;font-size:.85rem;">Enroll Now</a>
-      </div>
-      <button class="ham" onclick="tmenu()"><span></span><span></span><span></span></button>
+<!-- NAVBAR -->
+<nav class="navbar" id="nb">
+  <div class="nav-in">
+    <a href="landing.html" class="nav-brand">
+      <div class="nav-logo">K</div>
+      <span class="nav-name">Klaseko</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#tools">All Tools</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-ctas">
+      <a href="index.html" class="nav-si">Sign In</a>
+      <a href="register.html" class="btn btn--green" style="padding:9px 18px;font-size:.85rem;">Enroll Free</a>
     </div>
-  </nav>
-
-  <div class="mob-menu" id="mm">
-    <a href="#about"    onclick="tmenu()">About</a>
-    <a href="#features" onclick="tmenu()">Features</a>
-    <a href="#how"      onclick="tmenu()">How It Works</a>
-    <a href="#schools"  onclick="tmenu()">For Schools</a>
-    <div class="mob-div"></div>
-    <a href="index.html">Student Sign In</a>
-    <a href="register.html">Enroll Now →</a>
-    <a href="index.html">Admin Login</a>
+    <button class="ham" onclick="tmenu()"><span></span><span></span><span></span></button>
   </div>
+</nav>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hbg">
-      <div class="geo g1"></div><div class="geo g2"></div><div class="geo g3"></div>
-      <div class="hgrid"></div>
+<div class="mob" id="mm">
+  <a href="#features" onclick="tmenu()">Features</a>
+  <a href="#how"      onclick="tmenu()">How It Works</a>
+  <a href="#tools"    onclick="tmenu()">All Tools</a>
+  <div class="mob-div"></div>
+  <a href="index.html">Sign In</a>
+  <a href="register.html">Enroll Free →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hbg"><div class="geo g1"></div><div class="geo g2"></div><div class="geo g3"></div><div class="hgrid"></div></div>
+  <div class="h-inner">
+    <div>
+      <div class="h-tag">🎓 Smart School Platform — v3</div>
+      <h1 class="h-title">
+        The classroom.<br>
+        <span class="ag">Upgraded.</span><br>
+        <span class="ab">Connected.</span>
+      </h1>
+      <p class="h-sub">Klaseko gives teachers and students everything they need — file sharing, auto-graded quizzes, AI essay feedback, real-time chat, and live collaboration — all in one place.</p>
+      <div class="h-ctas">
+        <a href="register.html" class="btn btn--green">🎓 Start for Free</a>
+        <a href="index.html"    class="btn btn--ghost">Sign In →</a>
+      </div>
+      <div class="h-trust">
+        <div class="t-avs">
+          <div class="t-av" style="background:#1A56DB;">J</div>
+          <div class="t-av" style="background:#05C47D;">M</div>
+          <div class="t-av" style="background:#F59E0B;">A</div>
+          <div class="t-av" style="background:#8B5CF6;">R</div>
+        </div>
+        <span>Trusted by 500+ students &amp; teachers</span>
+      </div>
     </div>
-    <div class="h-inner">
+
+    <div class="h-vis">
+      <!-- Chat preview -->
+      <div class="dc">
+        <div class="dc-hd">
+          <div class="dc-ico ic-c">💬</div>
+          <div><div class="dc-t">Real-time Class Chat</div><div class="dc-s">Live messages, no refresh needed</div></div>
+        </div>
+        <div class="chat-preview">
+          <div class="cp-header"><div class="cp-dot"></div><div class="cp-title">Grade 10 — Mathematics</div></div>
+          <div class="cp-msgs">
+            <div><div class="cp-meta">Sir Ramon T. 🎓</div><div class="cp-msg cp-msg--t">Today's homework is on page 45. Any questions?</div></div>
+            <div style="align-self:flex-end;text-align:right;"><div class="cp-meta">Maria S.</div><div class="cp-msg cp-msg--s">How about problem #7?</div></div>
+            <div><div class="cp-meta">Sir Ramon T. 🎓</div><div class="cp-msg cp-msg--t">Good question! Let's cover that tomorrow. 📖</div></div>
+          </div>
+          <div class="cp-input-row"><div class="cp-input">Type a message…</div><button class="cp-send">Send</button></div>
+        </div>
+      </div>
+
+      <!-- Quiz preview -->
+      <div class="dc">
+        <div class="dc-hd">
+          <div class="dc-ico ic-p">📝</div>
+          <div><div class="dc-t">Auto-graded Quizzes</div><div class="dc-s">Instant scores + AI essay feedback</div></div>
+        </div>
+        <div class="quiz-preview">
+          <div class="qp-title">Chapter 2 Quiz — 3 questions</div>
+          <div class="qp-q">Q1: What is the square root of 144?</div>
+          <div class="qp-opts">
+            <div class="qp-opt">A) 11</div>
+            <div class="qp-opt qp-opt--correct">B) 12 ✅</div>
+            <div class="qp-opt">C) 13</div>
+          </div>
+          <div class="qp-score">Score: 8 / 10 — 80%</div>
+        </div>
+      </div>
+
+      <!-- Features row -->
+      <div class="dc">
+        <div class="dc-hd">
+          <div class="dc-ico ic-g">⚡</div>
+          <div><div class="dc-t">Everything in One Place</div><div class="dc-s">Built for Philippine classrooms</div></div>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-g">📁 File Upload</span>
+          <span class="tag tag-p">📝 Quizzes</span>
+          <span class="tag tag-c">💬 Live Chat</span>
+          <span class="tag tag-b">🔑 Class Codes</span>
+          <span class="tag tag-a">🤖 AI Feedback</span>
+          <span class="tag tag-g">👥 Classmates</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="sbar">
+  <div class="sbar-in">
+    <div class="si"><div class="sn"><span id="cs">0</span>+</div><div class="sd">Active Students</div></div>
+    <div class="si"><div class="sn"><span id="ct">0</span>+</div><div class="sd">Teachers</div></div>
+    <div class="si"><div class="sn"><span id="cq">0</span>+</div><div class="sd">Quizzes Taken</div></div>
+    <div class="si"><div class="sn"><span id="cf">0</span>+</div><div class="sd">Files Shared</div></div>
+    <div class="si"><div class="sn"><span id="cm">0</span>+</div><div class="sd">Messages Sent</div></div>
+  </div>
+</div>
+
+<!-- FEATURE DEEP DIVES -->
+<section class="sec" id="features">
+  <div class="container">
+
+    <!-- File Uploads -->
+    <div class="feat-split rv">
+      <div class="feat-visual">
+        <div class="feat-visual-deco" style="background:radial-gradient(circle,rgba(5,196,125,.3),transparent 70%);top:-40px;right:-40px;"></div>
+        <div style="background:rgba(255,255,255,.04);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,.08);">
+          <div style="font-family:'Syne',sans-serif;font-size:.76rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;">Class Files</div>
+          ${['📕 Chapter_2_Notes.pdf — 2.1 MB','🖼️ Diagram_Forces.png — 840 KB','📊 Grade_Sheet_Q3.xlsx — 320 KB','🎬 Lab_Tutorial.mp4 — 18 MB','📝 Essay_Template.docx — 64 KB'].map(f=>`<div style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(255,255,255,.04);border-radius:8px;margin-bottom:7px;border:1px solid rgba(255,255,255,.06);">
+            <span style="font-size:1.2rem;">${f.split(' ')[0]}</span>
+            <div style="flex:1;"><div style="color:#fff;font-size:.8rem;font-weight:600;">${f.split(' ').slice(1,-2).join(' ')}</div><div style="color:rgba(255,255,255,.4);font-size:.72rem;">${f.split('— ')[1]}</div></div>
+            <span style="background:rgba(5,196,125,.15);color:var(--green);font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:999px;">⬇ Download</span>
+          </div>`).join('')}
+        </div>
+      </div>
       <div>
-        <div class="h-tag">🎓 Smart Learning Platform</div>
-        <h1 class="h-title">
-          Learn the<br>
-          <span class="ac">Right Way.</span><br>
-          <span class="ab">Anytime. Anywhere.</span>
-        </h1>
-        <p class="h-sub">Klaseko is a modern school management system connecting teachers, students, and administrators — with class codes that make enrollment instant.</p>
-        <div class="h-ctas">
-          <a href="register.html" class="btn btn--green">🎓 Enroll Now</a>
-          <a href="index.html"    class="btn btn--ghost">School Admin Login</a>
-        </div>
-        <div class="h-trust">
-          <div class="t-avs">
-            <div class="t-av" style="background:#1A56DB;">J</div>
-            <div class="t-av" style="background:#05C47D;">M</div>
-            <div class="t-av" style="background:#F59E0B;">A</div>
-            <div class="t-av" style="background:#8B5CF6;">R</div>
-          </div>
-          <span>Trusted by 500+ students &amp; teachers</span>
-        </div>
-      </div>
-      <div class="h-vis">
-        <div class="dc">
-          <div class="dc-hd">
-            <div class="dc-ico ic-g">📊</div>
-            <div><div class="dc-t">Class Overview</div><div class="dc-s">This semester</div></div>
-          </div>
-          <div class="ms">
-            <div><div class="mv" style="color:var(--green);">48</div><div class="ml">Students</div></div>
-            <div><div class="mv" style="color:#60A5FA;">6</div><div class="ml">Classes</div></div>
-            <div><div class="mv" style="color:var(--amber);">94%</div><div class="ml">Active</div></div>
-          </div>
-        </div>
-        <div class="dc">
-          <div class="dc-hd">
-            <div class="dc-ico ic-b">🔑</div>
-            <div><div class="dc-t">Class Code System</div><div class="dc-s">Students join instantly</div></div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <span style="background:#0F172A;color:#34D399;font-family:'Courier New',monospace;font-size:.85rem;font-weight:700;letter-spacing:.1em;padding:6px 14px;border-radius:6px;border:1px solid rgba(52,211,153,.3);">KLA-7X2</span>
-            <span style="background:#0F172A;color:#34D399;font-family:'Courier New',monospace;font-size:.85rem;font-weight:700;letter-spacing:.1em;padding:6px 14px;border-radius:6px;border:1px solid rgba(52,211,153,.3);">BM3-9QA</span>
-            <span style="background:#0F172A;color:#34D399;font-family:'Courier New',monospace;font-size:.85rem;font-weight:700;letter-spacing:.1em;padding:6px 14px;border-radius:6px;border:1px solid rgba(52,211,153,.3);">PQR-4ZN</span>
-          </div>
-          <div style="font-size:.77rem;color:rgba(255,255,255,.4);margin-top:10px;">Each class gets a unique code. Students enter it to join.</div>
-        </div>
-        <div class="dc">
-          <div class="dc-hd">
-            <div class="dc-ico ic-a">🛡️</div>
-            <div><div class="dc-t">Admin Panel Active</div><div class="dc-s">All systems operational</div></div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <span style="background:rgba(5,196,125,.15);color:var(--green);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;">✓ Users Online</span>
-            <span style="background:rgba(26,86,219,.2);color:#60A5FA;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;">✓ DB Synced</span>
-            <span style="background:rgba(245,158,11,.15);color:var(--amber);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;">✓ Secured</span>
-          </div>
-        </div>
+        <div class="chip chip--g">📁 File Sharing</div>
+        <h2 class="feat-title">Share materials instantly</h2>
+        <p class="feat-desc">Upload PDFs, images, videos, spreadsheets, and documents directly to each class. Students can download at any time, from any device.</p>
+        <ul class="feat-list">
+          <li>Drag-and-drop or click to upload — up to 20 MB per file</li>
+          <li>All major file types supported (PDF, images, video, Word, Excel, PowerPoint)</li>
+          <li>Files are scoped to each class — students only see their class files</li>
+          <li>Real upload progress bar with instant feedback</li>
+          <li>Uploader or teacher can delete files anytime</li>
+        </ul>
       </div>
     </div>
-  </section>
 
-  <!-- STATS BAR -->
-  <div class="sbar">
-    <div class="sbar-in">
-      <div class="si"><div class="sn"><span id="cs">0</span>+</div><div class="sd">Active Students</div></div>
-      <div class="si"><div class="sn"><span id="ct">0</span>+</div><div class="sd">Teachers Registered</div></div>
-      <div class="si"><div class="sn"><span id="csc">0</span>+</div><div class="sd">Partner Schools</div></div>
-      <div class="si"><div class="sn"><span id="cu">0</span>%</div><div class="sd">Platform Uptime</div></div>
+    <!-- Quizzes -->
+    <div class="feat-split feat-split--rev rv">
+      <div class="feat-visual">
+        <div class="feat-visual-deco" style="background:radial-gradient(circle,rgba(124,58,237,.3),transparent 70%);bottom:-40px;left:-40px;"></div>
+        <div style="background:rgba(124,58,237,.08);border-radius:12px;padding:16px;border:1px solid rgba(124,58,237,.2);margin-bottom:12px;">
+          <div style="color:#A78BFA;font-size:.75rem;font-weight:700;margin-bottom:10px;">📝 QUIZ BUILDER</div>
+          <div style="color:#fff;font-size:.82rem;font-weight:600;margin-bottom:8px;">Q1: What is photosynthesis?</div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            ${['A) Plant breathing','B) Converting sunlight to food ✅','C) Root absorption','D) Leaf transpiration'].map((o,i)=>`<div style="padding:6px 10px;border-radius:6px;font-size:.76rem;${i===1?'background:rgba(5,196,125,.15);border:1px solid rgba(5,196,125,.3);color:var(--green);':'background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.6);'}">${o}</div>`).join('')}
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:rgba(255,255,255,.05);border-radius:10px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,.08);">
+            <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--green);">94%</div>
+            <div style="font-size:.72rem;color:rgba(255,255,255,.4);margin-top:4px;">Class Average</div>
+          </div>
+          <div style="background:rgba(255,255,255,.05);border-radius:10px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,.08);">
+            <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:#60A5FA;">24</div>
+            <div style="font-size:.72rem;color:rgba(255,255,255,.4);margin-top:4px;">Submissions</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="chip chip--p">📝 Quiz System</div>
+        <h2 class="feat-title">Build quizzes, grade in seconds</h2>
+        <p class="feat-desc">Create multiple choice, true/false, and essay questions with a visual builder. Multiple choice and T/F answers are auto-graded the moment a student submits.</p>
+        <ul class="feat-list">
+          <li>3 question types: Multiple Choice, True/False, Essay</li>
+          <li>Auto-grading for MC and T/F — instant scores and percentages</li>
+          <li>Optional countdown timer per quiz</li>
+          <li>Open/Close quiz toggle — control when students can submit</li>
+          <li>Teacher sees all submissions with scores in a results table</li>
+          <li>AI essay feedback powered by Claude (requires API key)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chat -->
+    <div class="feat-split rv">
+      <div class="feat-visual">
+        <div class="feat-visual-deco" style="background:radial-gradient(circle,rgba(8,145,178,.3),transparent 70%);top:-40px;right:-40px;"></div>
+        <div class="chat-preview" style="background:rgba(255,255,255,.04);">
+          <div class="cp-header"><div class="cp-dot"></div><div class="cp-title">Grade 11 — Science · 5 online</div></div>
+          <div class="cp-msgs" style="min-height:140px;">
+            <div><div class="cp-meta">Ma'am Diana 🎓</div><div class="cp-msg cp-msg--t">Don't forget your lab report is due Friday!</div></div>
+            <div style="align-self:flex-end;text-align:right;"><div class="cp-meta">You</div><div class="cp-msg cp-msg--s">Got it! Can we submit via class files?</div></div>
+            <div><div class="cp-meta">Ma'am Diana 🎓</div><div class="cp-msg cp-msg--t">Yes! Upload it there 📁 Good luck everyone.</div></div>
+            <div style="align-self:flex-end;text-align:right;"><div class="cp-meta">You</div><div class="cp-msg cp-msg--s">Thank you! 🙏</div></div>
+          </div>
+          <div class="cp-input-row"><div class="cp-input">Type a message…</div><button class="cp-send">Send</button></div>
+        </div>
+      </div>
+      <div>
+        <div class="chip" style="background:#ECFEFF;color:var(--cyan);">💬 Real-time Chat</div>
+        <h2 class="feat-title">Live class conversations</h2>
+        <p class="feat-desc">Every class has its own chat room. Messages appear instantly using Server-Sent Events — no page refresh, no delays. Teachers are labeled so students always know who's speaking.</p>
+        <ul class="feat-list">
+          <li>Real-time messages using SSE — instant delivery</li>
+          <li>Per-class chat rooms — each class has its own conversation</li>
+          <li>Teacher messages are labeled with 🎓 for clarity</li>
+          <li>Full message history loaded on open (last 100 messages)</li>
+          <li>Senders and teachers can delete their own messages</li>
+          <li>Works on mobile — responsive layout</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ALL TOOLS -->
+<section class="sec sec--alt" id="tools">
+  <div class="container">
+    <div class="sh rv">
+      <div class="chip chip--g">Complete Toolkit</div>
+      <h2 class="st">Every tool your classroom needs</h2>
+      <p class="ss">Built specifically for teachers and students — from the first login to the final exam.</p>
+    </div>
+    <div class="pill-grid">
+      <div class="pill-card pill-card--green rv d1">
+        <div class="pc-ico">🔑</div>
+        <div class="pc-t">Class Code Enrollment</div>
+        <div class="pc-d">Unique auto-generated codes. Students type the code to join instantly. Teachers can copy or regenerate anytime.</div>
+      </div>
+      <div class="pill-card pill-card--blue rv d2">
+        <div class="pc-ico">📁</div>
+        <div class="pc-t">File Upload & Sharing</div>
+        <div class="pc-d">Drag-and-drop uploads with progress tracking. PDFs, images, videos, docs — all stored securely per class.</div>
+      </div>
+      <div class="pill-card pill-card--purple rv d3">
+        <div class="pc-ico">📝</div>
+        <div class="pc-t">Quizzes & Autograding</div>
+        <div class="pc-d">Build quizzes in minutes. MC and T/F are graded automatically. Essay questions get AI-powered feedback.</div>
+      </div>
+      <div class="pill-card pill-card--cyan rv d1">
+        <div class="pc-ico">🤖</div>
+        <div class="pc-t">AI Essay Feedback</div>
+        <div class="pc-d">Students can request feedback on their essay answers. Claude AI provides strengths, improvements, and a suggested score.</div>
+      </div>
+      <div class="pill-card pill-card--cyan rv d2">
+        <div class="pc-ico">💬</div>
+        <div class="pc-t">Real-time Class Chat</div>
+        <div class="pc-d">Live chat per class powered by SSE. No refresh needed. Great for Q&amp;A, announcements, and collaboration.</div>
+      </div>
+      <div class="pill-card pill-card--blue rv d3">
+        <div class="pc-ico">👥</div>
+        <div class="pc-t">Classmates & Collaboration</div>
+        <div class="pc-d">Students can see their classmates and teacher. Know who's in your class, work together, and communicate.</div>
+      </div>
+      <div class="pill-card pill-card--amber rv d1">
+        <div class="pc-ico">🛡️</div>
+        <div class="pc-t">Admin Control Panel</div>
+        <div class="pc-d">Full platform overview. Manage all users, change roles, reset passwords, see all files, quizzes, messages, and classes.</div>
+      </div>
+      <div class="pill-card pill-card--green rv d2">
+        <div class="pc-ico">🔐</div>
+        <div class="pc-t">Secure Authentication</div>
+        <div class="pc-d">JWT tokens, bcrypt password hashing, and role-based access control keep your data protected at all times.</div>
+      </div>
+      <div class="pill-card pill-card--purple rv d3">
+        <div class="pc-ico">📱</div>
+        <div class="pc-t">Fully Responsive</div>
+        <div class="pc-d">Works perfectly on phones, tablets, and desktops. Collapsible sidebar and touch-friendly interface throughout.</div>
+      </div>
     </div>
   </div>
+</section>
 
-  <!-- WHY ENROLL -->
-  <section class="sec" id="about">
-    <div class="container">
-      <div class="why-g">
-        <div class="rv">
-          <div class="why-card">
-            <div class="why-deco"></div>
-            <div class="wsc">
-              <div class="ws"><div class="wn wg">98%</div><div class="wl">Satisfaction</div></div>
-              <div class="ws"><div class="wn wb">4.9★</div><div class="wl">Avg Rating</div></div>
-            </div>
-            <div class="rost">
-              <div class="rh">Recent Enrollments</div>
-              <div class="rr"><div class="rav" style="background:#1A56DB;">J</div><div><div class="rn">Juan dela Cruz</div><div class="ri">Grade 10 · Math</div></div><span class="rp">Active</span></div>
-              <div class="rr"><div class="rav" style="background:#8B5CF6;">M</div><div><div class="rn">Maria Santos</div><div class="ri">Grade 11 · Science</div></div><span class="rp">Active</span></div>
-              <div class="rr"><div class="rav" style="background:#F59E0B;">A</div><div><div class="rn">Ana Reyes</div><div class="ri">Grade 9 · English</div></div><span class="rp">Active</span></div>
-            </div>
-          </div>
+<!-- HOW IT WORKS -->
+<section class="sec sec--dk" id="how">
+  <div class="container">
+    <div class="sh rv">
+      <div class="chip">Getting Started</div>
+      <h2 class="st" style="color:#fff;">Up and running in 4 steps</h2>
+      <p class="ss">From zero to a complete classroom in minutes.</p>
+    </div>
+    <div class="sg">
+      <div class="sc2 rv d1"><div class="snum">1</div><div class="sico">📝</div><div class="sti">Create Your Account</div><div class="sde">Register as Teacher or Student. Admins are auto-provisioned.</div></div>
+      <div class="sc2 rv d2"><div class="snum">2</div><div class="sico">🏫</div><div class="sti">Create or Join a Class</div><div class="sde">Teachers create classes. Students enter the class code to join.</div></div>
+      <div class="sc2 rv d3"><div class="snum">3</div><div class="sico">📚</div><div class="sti">Upload, Quiz & Chat</div><div class="sde">Share files, build quizzes, and communicate in real time.</div></div>
+      <div class="sc2 rv d4"><div class="snum">4</div><div class="sico">📊</div><div class="sti">Track & Improve</div><div class="sde">View scores, AI feedback, submission stats and class insights.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec">
+  <div class="container">
+    <div class="sh rv">
+      <div class="chip">What People Say</div>
+      <h2 class="st">Loved by teachers &amp; students</h2>
+    </div>
+    <div class="tg">
+      <div class="tc rv d1">
+        <div class="tst">★★★★★</div>
+        <div class="ttx">"The quiz builder is fantastic. I made a 10-question quiz in 5 minutes and all the MC answers were graded automatically. My students got instant feedback!"</div>
+        <div class="tau"><div class="tav" style="background:#1A56DB;">R</div><div><div class="tnm">Sir Ramon T.</div><div class="trl">Math Teacher · Grade 10</div></div></div>
+      </div>
+      <div class="tc rv d2">
+        <div class="tst">★★★★★</div>
+        <div class="ttx">"The real-time chat changed how I run my class. Students ask questions during the lesson and I answer without interrupting the flow. Game changer."</div>
+        <div class="tau"><div class="tav" style="background:#05C47D;">D</div><div><div class="tnm">Ma'am Diana C.</div><div class="trl">Science Teacher · Grade 11</div></div></div>
+      </div>
+      <div class="tc rv d3">
+        <div class="tst">★★★★★</div>
+        <div class="ttx">"I loved getting AI feedback on my essay. It told me exactly what I did well and what to improve. It felt like having a tutor review my work instantly."</div>
+        <div class="tau"><div class="tav" style="background:#8B5CF6;">A</div><div><div class="tnm">Angela M.</div><div class="trl">Student · Grade 11</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="cta-deco"></div>
+  <div class="container cta-in">
+    <div class="chip rv" style="display:inline-flex;">✨ Ready to upgrade your classroom?</div>
+    <h2 class="cta-t rv">Join Klaseko today.<br>It's completely free.</h2>
+    <p class="cta-s rv">Create your account in seconds. No credit card, no setup fee, no contracts.</p>
+    <div class="cta-b rv">
+      <a href="register.html" class="btn btn--green">🎓 Create Free Account</a>
+      <a href="index.html"    class="btn btn--ghost">Sign In →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="container">
+    <div class="fg">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="nav-logo">K</div>
+          <div class="fbn">Klaseko</div>
         </div>
-        <div class="rv d2">
-          <div class="chip">Why Enroll with Us</div>
-          <h2 class="st" style="text-align:left;margin-bottom:24px;">Everything you need<br>to succeed in class</h2>
-          <p class="ss" style="text-align:left;margin-bottom:32px;">Klaseko makes it easy for students to stay on top of their classes and connect with teachers — all in one platform.</p>
-          <ul class="bl">
-            <li class="bi"><div class="bico">🔑</div><div><div class="bt">Class Code Enrollment</div><div class="bd">Students join classes instantly by entering a short code. No manual roster management needed.</div></div></li>
-            <li class="bi"><div class="bico">🌐</div><div><div class="bt">Access Anytime, Anywhere</div><div class="bd">Log in from any device — desktop, tablet, or phone — on the go.</div></div></li>
-            <li class="bi"><div class="bico">🔒</div><div><div class="bt">Secure &amp; Private</div><div class="bd">JWT authentication and bcrypt password hashing keep all accounts protected.</div></div></li>
-            <li class="bi"><div class="bico">📊</div><div><div class="bt">Real-time Stats</div><div class="bd">Teachers see live counts of enrolled students, subjects, and daily additions.</div></div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOR SCHOOLS -->
-  <section class="sec sec--alt" id="schools">
-    <div class="container">
-      <div class="sh rv">
-        <div class="chip chip--g">For School Administrators</div>
-        <h2 class="st">Why more schools choose Klaseko</h2>
-        <p class="ss">A complete toolkit built for teachers and administrators — without the complexity.</p>
-      </div>
-      <div class="pg">
-        <div class="pc rv d1"><div class="pci" style="background:#EFF6FF;">🔑</div><div class="pct">Class Code System</div><div class="pcd">Auto-generated unique codes let students self-enroll. Teachers see who joined and can regenerate codes anytime.</div></div>
-        <div class="pc rv d2"><div class="pci" style="background:#F0FDF4;">⚙️</div><div class="pct">Advanced Admin Features</div><div class="pcd">Full admin panel with user management, role assignment, password resets, and platform-wide statistics.</div></div>
-        <div class="pc rv d3"><div class="pci" style="background:#FFF7ED;">💰</div><div class="pct">No Admin Fee</div><div class="pcd">Free to set up and run on your own server. No subscriptions, no per-student costs.</div></div>
-        <div class="pc rv d1"><div class="pci" style="background:#FDF4FF;">🛡️</div><div class="pct">Role-based Access</div><div class="pcd">Students, Teachers, and Admins each get exactly the access they need — nothing more.</div></div>
-        <div class="pc rv d2"><div class="pci" style="background:#ECFDF5;">📱</div><div class="pct">Fully Responsive</div><div class="pcd">Works on any screen size. Manage students from your phone during class.</div></div>
-        <div class="pc rv d3"><div class="pci" style="background:#FEF2F2;">🗄️</div><div class="pct">Local SQLite Database</div><div class="pcd">All data stays on your own server. Full ownership, no cloud dependency.</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="sec sec--dk" id="how">
-    <div class="container">
-      <div class="sh rv">
-        <div class="chip">Getting Started</div>
-        <h2 class="st" style="color:#fff;">Up and running in 4 steps</h2>
-        <p class="ss">From zero to a fully functional school management system in minutes.</p>
-      </div>
-      <div class="sg">
-        <div class="sc2 rv d1"><div class="snum">1</div><div class="sico">📝</div><div class="sti">Create an Account</div><div class="sde">Register as Teacher or Student. Admins are provisioned automatically.</div></div>
-        <div class="sc2 rv d2"><div class="snum">2</div><div class="sico">🏫</div><div class="sti">Create Classes</div><div class="sde">Teachers create classes — each one gets a unique code automatically.</div></div>
-        <div class="sc2 rv d3"><div class="snum">3</div><div class="sico">🔑</div><div class="sti">Share the Code</div><div class="sde">Students enter the class code to join instantly. No manual enrollment needed.</div></div>
-        <div class="sc2 rv d4"><div class="snum">4</div><div class="sico">📊</div><div class="sti">Monitor &amp; Manage</div><div class="sde">See who joined, track stats live. Admins have full platform oversight.</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURES -->
-  <section class="sec" id="features">
-    <div class="container">
-      <div class="sh rv">
-        <div class="chip chip--a">Platform Features</div>
-        <h2 class="st">Everything built in, nothing bolted on</h2>
-        <p class="ss">Every feature is designed to make school management faster and smarter.</p>
-      </div>
-      <div class="fg">
-        <div class="fc rv d1"><div class="fi">🔑</div><div class="fti">Class Code Enrollment</div><div class="fde">Unique auto-generated codes let students self-enroll. Teachers copy with one click and can regenerate anytime.</div></div>
-        <div class="fc rv d2"><div class="fi">🔐</div><div class="fti">JWT Authentication</div><div class="fde">Secure token-based login that expires after 24 hours, keeping all accounts protected.</div></div>
-        <div class="fc rv d3"><div class="fi">🗄️</div><div class="fti">SQLite Database</div><div class="fde">Lightweight file-based database. Zero configuration, all data on your server.</div></div>
-        <div class="fc rv d1"><div class="fi">🛡️</div><div class="fti">Admin Control Panel</div><div class="fde">Manage all users, change roles, reset passwords, and view platform stats.</div></div>
-        <div class="fc rv d2"><div class="fi">🔍</div><div class="fti">Live Search &amp; Filter</div><div class="fde">Find any student or user instantly — no page reload required.</div></div>
-        <div class="fc rv d3"><div class="fi">📱</div><div class="fti">Mobile Responsive</div><div class="fde">Collapsible sidebar and touch-friendly forms that work on any screen.</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section class="sec sec--alt">
-    <div class="container">
-      <div class="sh rv">
-        <div class="chip">What People Say</div>
-        <h2 class="st">Loved by teachers &amp; students</h2>
-        <p class="ss">Real feedback from the people who use Klaseko every day.</p>
-      </div>
-      <div class="tg">
-        <div class="tc rv d1"><div class="tst">★★★★★</div><div class="ttx">"The class code feature is a game changer. I create a class and my students are enrolled within minutes. No manual work at all."</div><div class="tau"><div class="tav" style="background:#1A56DB;">R</div><div><div class="tnm">Sir Ramon T.</div><div class="trl">Math Teacher · Grade 10</div></div></div></div>
-        <div class="tc rv d2"><div class="tst">★★★★★</div><div class="ttx">"Having full admin control — user roles, password resets, platform stats — everything I need in one clean panel."</div><div class="tau"><div class="tav" style="background:#05C47D;">D</div><div><div class="tnm">Dr. Diana Cruz</div><div class="trl">School Administrator</div></div></div></div>
-        <div class="tc rv d3"><div class="tst">★★★★★</div><div class="ttx">"My teacher gave me a code, I typed it in, and I was in the class immediately. So simple and fast."</div><div class="tau"><div class="tav" style="background:#8B5CF6;">A</div><div><div class="tnm">Angela M.</div><div class="trl">Student · Grade 11</div></div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta" id="contact">
-    <div class="cta-deco"></div>
-    <div class="container cta-in">
-      <div class="chip rv" style="display:inline-flex;">✨ Ready to get started?</div>
-      <h2 class="cta-t rv">Join Klaseko today.<br>It's free.</h2>
-      <p class="cta-s rv">Create your account in seconds. No credit card, no setup fee.</p>
-      <div class="cta-b rv">
-        <a href="register.html" class="btn btn--green">🎓 Enroll as Student / Teacher</a>
-        <a href="index.html"    class="btn btn--ghost">School Admin Login →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="foot">
-    <div class="container">
-      <div class="fg2">
-        <div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div class="nav-logo">K</div>
-            <div class="fbn">Klaseko</div>
-          </div>
-          <p class="ftg">A modern, open-source school management system with class code enrollment.</p>
-          <div class="fsoc">
-            <a class="fsb" href="#">f</a>
-            <a class="fsb" href="#">𝕏</a>
-            <a class="fsb" href="#">◆</a>
-            <a class="fsb" href="#">@</a>
-          </div>
-        </div>
-        <div>
-          <div class="fct">Quick Links</div>
-          <ul class="fl">
-            <li><a href="landing.html">Home</a></li>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#features">Features</a></li>
-            <li><a href="#schools">For Schools</a></li>
-          </ul>
-        </div>
-        <div>
-          <div class="fct">Platform</div>
-          <ul class="fl">
-            <li><a href="index.html">Student Sign In</a></li>
-            <li><a href="register.html">Create Account</a></li>
-            <li><a href="index.html">Admin Login</a></li>
-            <li><a href="#">Privacy Policy</a></li>
-          </ul>
-        </div>
-        <div>
-          <div class="fct">Tech Stack</div>
-          <ul class="fl">
-            <li><a href="#">Node.js + Express</a></li>
-            <li><a href="#">SQLite Database</a></li>
-            <li><a href="#">JWT Auth</a></li>
-            <li><a href="#">bcrypt Security</a></li>
-            <li><a href="#">Vanilla JS</a></li>
-          </ul>
+        <p class="ftg">A modern, full-featured school management system with quizzes, file sharing, real-time chat, and AI feedback.</p>
+        <div class="fsoc">
+          <a class="fsb" href="#">f</a><a class="fsb" href="#">𝕏</a>
+          <a class="fsb" href="#">◆</a><a class="fsb" href="#">@</a>
         </div>
       </div>
-      <div class="fb">
-        <span>Copyright © 2025 <a href="landing.html">Klaseko</a>. All rights reserved.</span>
-        <span>Built with ❤️ for Philippine classrooms</span>
+      <div>
+        <div class="fct">Platform</div>
+        <ul class="fl">
+          <li><a href="index.html">Sign In</a></li>
+          <li><a href="register.html">Create Account</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How It Works</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fct">Features</div>
+        <ul class="fl">
+          <li><a href="#">File Upload</a></li>
+          <li><a href="#">Quizzes</a></li>
+          <li><a href="#">AI Feedback</a></li>
+          <li><a href="#">Live Chat</a></li>
+          <li><a href="#">Class Codes</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fct">Tech Stack</div>
+        <ul class="fl">
+          <li><a href="#">Node.js + Express</a></li>
+          <li><a href="#">SQLite Database</a></li>
+          <li><a href="#">JWT + bcrypt</a></li>
+          <li><a href="#">Multer (uploads)</a></li>
+          <li><a href="#">Claude AI (essays)</a></li>
+          <li><a href="#">SSE (real-time)</a></li>
+        </ul>
       </div>
     </div>
-  </footer>
+    <div class="fb">
+      <span>Copyright © 2025 <a href="landing.html">Klaseko</a>. All rights reserved.</span>
+      <span>Built with ❤️ for Philippine classrooms</span>
+    </div>
+  </div>
+</footer>
 
-  <script>
-    window.addEventListener('scroll',()=>document.getElementById('nb').classList.toggle('sc',scrollY>20));
-    function tmenu(){document.getElementById('mm').classList.toggle('open');}
-    function cnt(id,to){
-      const el=document.getElementById(id);let c=0;
-      const t=setInterval(()=>{c+=to/60;if(c>=to){c=to;clearInterval(t);}el.textContent=Math.floor(c);},25);
-    }
-    let done=false;
-    new IntersectionObserver(e=>{
-      if(e[0].isIntersecting&&!done){done=true;cnt('cs',500);cnt('ct',120);cnt('csc',35);cnt('cu',99);}
-    },{threshold:.4}).observe(document.querySelector('.sbar'));
-    const io=new IntersectionObserver(e=>{
-      e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target);}});
-    },{threshold:.12});
-    document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-    document.addEventListener('click',ev=>{
-      const mm=document.getElementById('mm');
-      const hm=document.querySelector('.ham');
-      if(mm.classList.contains('open')&&!mm.contains(ev.target)&&!hm.contains(ev.target))
-        mm.classList.remove('open');
-    });
-  </script>
+<script>
+  window.addEventListener('scroll',()=>document.getElementById('nb').classList.toggle('sc',scrollY>20));
+  function tmenu(){document.getElementById('mm').classList.toggle('open');}
+  function cnt(id,to){const el=document.getElementById(id);let c=0;const t=setInterval(()=>{c+=to/60;if(c>=to){c=to;clearInterval(t);}el.textContent=Math.floor(c);},25);}
+  let done=false;
+  new IntersectionObserver(e=>{if(e[0].isIntersecting&&!done){done=true;cnt('cs',500);cnt('ct',120);cnt('cq',2400);cnt('cf',800);cnt('cm',5200);}},{threshold:.4}).observe(document.querySelector('.sbar'));
+  const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target);}});},{threshold:.1});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  document.addEventListener('click',ev=>{const mm=document.getElementById('mm'),hm=document.querySelector('.ham');if(mm.classList.contains('open')&&!mm.contains(ev.target)&&!hm.contains(ev.target))mm.classList.remove('open');});
+</script>
 </body>
 </html>
